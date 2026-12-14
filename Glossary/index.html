@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Abbreviations, symbols and engineering terms used across the hub.">
+<title>Glossary | Cold-rolled profiles</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../Pipeline_tools/tools.css">
+<link rel="stylesheet" href="glossary.css">
+</head>
+<body class="tools-page">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<header class="top">
+  <a class="project-name" href="../index.html">Cold-rolled profiles</a>
+  <nav class="modnav" aria-label="Pages">
+    <a href="../index.html">Front cover</a>
+    <a href="../overview.html">Overview</a>
+    <a href="../Validation/index.html">Validation</a>
+    <a href="../Section_explorer/index.html">Section explorer</a>
+    <a href="../Parametric_study/index.html">Parametric study</a>
+    <a href="../Optimisation/index.html">Optimisation</a>
+    <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+    <a href="../Surrogate/index.html">Surrogate</a>
+    <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+    <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+    <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+    <a class="on" href="index.html" aria-current="page">Glossary</a>
+  </nav>
+</header>
+<main id="main" class="tools-wrap">
+  <div class="tools-intro">
+    <h1>Glossary</h1>
+    <p>Abbreviations, symbols and engineering terms used in the hub.</p>
+  </div>
+  <div class="glossary-cards">
+    <section>
+      <h2>Optimisation and explainability</h2>
+      <dl>
+        <div>
+          <dt>Acquisition score</dt>
+          <dd>The rule used to choose the next candidate for Abaqus. In the GP search it combines the predicted chance of meeting the strength target with the weight saving.</dd>
+        </div>
+        <div>
+          <dt>AI / ML</dt>
+          <dd>Artificial intelligence / machine learning. The GP surrogate learns from existing FE results to predict the response of unanalysed designs.</dd>
+        </div>
+        <div>
+          <dt>AI-informed</dt>
+          <dd>On this site: guided by the Gaussian-process (GP) surrogate, a machine-learning model that ranks designs before Abaqus analyses them. FE confirms every result.</dd>
+        </div>
+        <div>
+          <dt>Candidate pool</dt>
+          <dd>The sections available to the search after applying the geometry and manufacturing rules. Analytical checks provide information for comparing them.</dd>
+        </div>
+        <div>
+          <dt>Expected improvement</dt>
+          <dd>A rule the GP search uses to pick the next design: how much better than the best design so far it is likely to be, allowing for the uncertainty of the prediction.</dd>
+        </div>
+        <div>
+          <dt>Feature importance</dt>
+          <dd>A ranking of the model inputs by their influence on predictions. The SHAP chart uses mean absolute SHAP values for this ranking.</dd>
+        </div>
+        <div>
+          <dt>GP</dt>
+          <dd>Gaussian process. A statistical surrogate that predicts moment capacity and estimates uncertainty in that prediction.</dd>
+        </div>
+        <div>
+          <dt>Iteration (PSO)</dt>
+          <dd>One round of the particle swarm: every particle moves to a new design and each new design is analysed in Abaqus.</dd>
+        </div>
+        <div>
+          <dt>Kernel / length scale</dt>
+          <dd>The GP kernel describes how predictions are related across the input space. Its length scales describe how quickly that relationship changes along each input.</dd>
+        </div>
+        <div>
+          <dt>Kriging</dt>
+          <dd>Another name for Gaussian-process (GP) regression, used in earlier Sheffield work on these zed sections.</dd>
+        </div>
+        <div>
+          <dt>Latin hypercube sample</dt>
+          <dd>A way of choosing the first designs so they are spread evenly across the range of every dimension, rather than bunched together.</dd>
+        </div>
+        <div>
+          <dt>Log ML</dt>
+          <dd>Log marginal likelihood. The kernel comparison uses it to assess how well a GP model accounts for the observed data.</dd>
+        </div>
+        <div>
+          <dt>LOO cross-validation</dt>
+          <dd>Leave-one-out cross-validation. Each design is withheld in turn and predicted using a model trained on the remaining designs.</dd>
+        </div>
+        <div>
+          <dt>Matérn 5/2 kernel (GP)</dt>
+          <dd>A setting of the Gaussian-process (GP) surrogate, not of PSO. The kernel says how similar two designs are expected to behave; Matérn 5/2 assumes the strength changes smoothly, but less rigidly than the Gaussian (RBF) kernel. The Surrogate page lets you compare the two.</dd>
+        </div>
+        <div>
+          <dt>PSO</dt>
+          <dd>Particle swarm optimisation. Candidate solutions move through the design space using their own and the swarm’s best results.</dd>
+        </div>
+        <div>
+          <dt>RBF</dt>
+          <dd>Radial basis function. The Surrogate page compares the Gaussian RBF kernel with the Matérn 5/2 kernel.</dd>
+        </div>
+        <div>
+          <dt>RMSE</dt>
+          <dd>Root mean square error. The Surrogate page reports the size of prediction errors in kN m.</dd>
+        </div>
+        <div>
+          <dt>R²</dt>
+          <dd>Coefficient of determination, a measure of how well the predictions reproduce variation in the reference results.</dd>
+        </div>
+        <div>
+          <dt>SHAP</dt>
+          <dd>SHapley Additive exPlanations. A game-theory-based method that attributes parts of a prediction to individual inputs.</dd>
+        </div>
+        <div>
+          <dt>Surrogate</dt>
+          <dd>A fast approximation of the FE response, fitted to results that are already available.</dd>
+        </div>
+        <div>
+          <dt>XGBoost</dt>
+          <dd>Extreme Gradient Boosting. A tree-based ML model used to cross-check the GP’s SHAP feature ranking.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Design standards</h2>
+      <dl>
+        <div>
+          <dt>AISI</dt>
+          <dd>American Iron and Steel Institute. AISI S100-16 is the North American cold-formed steel design specification used for the DSM check.</dd>
+        </div>
+        <div>
+          <dt>ASD</dt>
+          <dd>Allowable Strength Design. The Buckling and DSM page shows the nominal strength divided by the safety factor Ω.</dd>
+        </div>
+        <div>
+          <dt>CFS</dt>
+          <dd>Cold-formed steel. In this hub, the sections are formed from sheet steel at room temperature.</dd>
+        </div>
+        <div>
+          <dt>Design assisted by testing</dt>
+          <dd>The EN 1993-1-3 route for sections outside the code’s geometric limits: their resistance may be used if it is verified by tests.</dd>
+        </div>
+        <div>
+          <dt>DSM</dt>
+          <dd>Direct Strength Method. It uses elastic buckling results and the first-yield moment to estimate nominal member strength.</dd>
+        </div>
+        <div>
+          <dt>Effective section</dt>
+          <dd>A reduced cross-section that leaves out the parts of thin plates expected to buckle. EN 1993-1-3 uses it to estimate the design moment resistance M<sub>c,Rd</sub>.</dd>
+        </div>
+        <div>
+          <dt>EN 1993-1-1</dt>
+          <dd>Eurocode 3, Part 1-1: general rules for the design of steel buildings, used for the member checks in Robot.</dd>
+        </div>
+        <div>
+          <dt>EN 1993-1-3</dt>
+          <dd>The Eurocode 3 part for cold-formed members and sheeting. The Section explorer uses it to calculate a design resistance for screening and ranking.</dd>
+        </div>
+        <div>
+          <dt>Inelastic reserve</dt>
+          <dd>Extra bending strength beyond first yield that the DSM can credit to stocky sections. It is not used here, which keeps the DSM results conservative.</dd>
+        </div>
+        <div>
+          <dt>LRFD</dt>
+          <dd>Load and Resistance Factor Design. The Buckling and DSM page shows nominal strength multiplied by the resistance factor φ.</dd>
+        </div>
+        <div>
+          <dt>M<sub>ne</sub>, M<sub>nl</sub>, M<sub>nd</sub></dt>
+          <dd>DSM nominal moment strengths for global, local and distortional buckling. The smallest one governs.</dd>
+        </div>
+        <div>
+          <dt>ULS / SLS</dt>
+          <dd>Ultimate and serviceability limit states: the strength checks and the in-service checks, such as deflection.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Simulation and verification</h2>
+      <dl>
+        <div>
+          <dt>Baseline</dt>
+          <dd>The original tested Hadley section used as the reference for weight and moment capacity.</dd>
+        </div>
+        <div>
+          <dt>Bilinear strain hardening (E/50)</dt>
+          <dd>After yield, steel keeps gaining some strength. The FE model represents this as a straight line with slope E/50 up to the ultimate strength f<sub>u</sub>.</dd>
+        </div>
+        <div>
+          <dt>Brace / lateral restraint</dt>
+          <dd>A point where the purlin is held against sideways movement. In service, sheeting and bracing provide this restraint.</dd>
+        </div>
+        <div>
+          <dt>Cold work</dt>
+          <dd>A change in the steel’s mechanical properties caused by forming, particularly at the bends.</dd>
+        </div>
+        <div>
+          <dt>Damping correction</dt>
+          <dd>An adjustment to the FE result to account for the influence of numerical damping. The corrected results are identified in the GUI.</dd>
+        </div>
+        <div>
+          <dt>FE / FEA</dt>
+          <dd>Finite element / finite element analysis. Abaqus uses a mesh of elements to calculate the structural response.</dd>
+        </div>
+        <div>
+          <dt>Four-point bending test</dt>
+          <dd>A beam test with two equal loads, which gives a central length under constant bending moment. The validation tests and the FE models use this set-up.</dd>
+        </div>
+        <div>
+          <dt>GMNIA</dt>
+          <dd>Geometrically and materially nonlinear analysis with imperfections. It models large-deformation effects, material nonlinearity and an initial geometric imperfection.</dd>
+        </div>
+        <div>
+          <dt>HPC</dt>
+          <dd>High-performance computing. Abaqus jobs are run on a computing cluster such as Hyperion2, where Slurm schedules jobs.</dd>
+        </div>
+        <div>
+          <dt>Imperfection size</dt>
+          <dd>The amplitude of the initial geometric deviation. Values such as 0.94t and 1.55t are multiples of the sheet thickness t.</dd>
+        </div>
+        <div>
+          <dt>Jack force</dt>
+          <dd>The load applied by the hydraulic jack in the test, and its equivalent in the FE model.</dd>
+        </div>
+        <div>
+          <dt>Karren</dt>
+          <dd>Karren’s formula for the strength gained by the steel at the cold-formed corners (cold work).</dd>
+        </div>
+        <div>
+          <dt>Mesh convergence</dt>
+          <dd>The result stays practically the same when the elements are made smaller, so the mesh is fine enough.</dd>
+        </div>
+        <div>
+          <dt>Mesh refinement</dt>
+          <dd>Repeating an FE analysis with smaller elements to check how sensitive the result is to discretisation.</dd>
+        </div>
+        <div>
+          <dt>Parametric study</dt>
+          <dd>A series of analyses that varies inputs such as geometry, thickness or imperfections to compare the resulting performance.</dd>
+        </div>
+        <div>
+          <dt>PEEQ</dt>
+          <dd>Equivalent plastic strain. Abaqus reports this scalar measure of accumulated plastic deformation, which the Validation page uses to show where yielding concentrated.</dd>
+        </div>
+        <div>
+          <dt>S4R</dt>
+          <dd>Abaqus four-node shell element with reduced integration, used to model the thin steel sheet.</dd>
+        </div>
+        <div>
+          <dt>Stabilisation (viscous)</dt>
+          <dd>A small artificial damping that helps Abaqus pass through buckling. Its share of the load at the peak is checked, and the peak is corrected for it.</dd>
+        </div>
+        <div>
+          <dt>Stiffness</dt>
+          <dd>The initial slope of the load–deflection curve: how much the member resists bending before it buckles.</dd>
+        </div>
+        <div>
+          <dt>Validation</dt>
+          <dd>Comparison of the FE model with published physical tests, using quantities such as peak load or moment and observed failure mode.</dd>
+        </div>
+        <div>
+          <dt>von Mises stress</dt>
+          <dd>An equivalent stress used to assess yielding. The Validation page shows it at peak load where the contour is available.</dd>
+        </div>
+        <div>
+          <dt>Worst-case imperfection</dt>
+          <dd>Each design is analysed with four initial imperfections (±0.94t and ±1.55t, the median and 75th-percentile Schafer–Peköz values). The weakest of the four results is the one used.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Buckling and section notation</h2>
+      <dl>
+        <div>
+          <dt>b, c, h, t</dt>
+          <dd>Flange width, lip length, web depth and sheet thickness in the section inputs.</dd>
+        </div>
+        <div>
+          <dt>Deflection</dt>
+          <dd>How far the member bends under load.</dd>
+        </div>
+        <div>
+          <dt>Developed (strip) width</dt>
+          <dd>The width of flat steel strip needed to roll-form the section. It shows how much material the section uses.</dd>
+        </div>
+        <div>
+          <dt>Distortional buckling</dt>
+          <dd>A mode in which the cross-sectional shape changes, typically involving rotation or movement of a flange and its lip.</dd>
+        </div>
+        <div>
+          <dt>E / f<sub>y</sub></dt>
+          <dd>Young’s modulus and steel yield strength.</dd>
+        </div>
+        <div>
+          <dt>Finite strip / pyCUFSM</dt>
+          <dd>A method for calculating elastic buckling of thin-walled sections using longitudinal strips. pyCUFSM is the Python implementation used for the signature curves.</dd>
+        </div>
+        <div>
+          <dt>Global buckling</dt>
+          <dd>Buckling of the member as a whole, such as lateral-torsional buckling in bending.</dd>
+        </div>
+        <div>
+          <dt>Local buckling</dt>
+          <dd>Buckling of an individual plate element, such as a web or flange, without the cross-section distorting as a whole.</dd>
+        </div>
+        <div>
+          <dt>M<sub>cr</sub>, M<sub>crl</sub>, M<sub>crd</sub></dt>
+          <dd>Elastic critical moment, with subscripts l and d identifying the local and distortional modes.</dd>
+        </div>
+        <div>
+          <dt>M<sub>y</sub>, M<sub>n</sub>, M<sub>c,Rd</sub></dt>
+          <dd>First-yield moment, DSM nominal moment resistance and Eurocode design moment resistance, respectively.</dd>
+        </div>
+        <div>
+          <dt>Signature curve</dt>
+          <dd>A plot of elastic critical moment versus buckling half-wavelength. Minima help identify critical local and distortional modes.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Hadley products and results</h2>
+      <dl>
+        <div>
+          <dt>At the limit / holds / weaker</dt>
+          <dd>How a design compares with the original at the worst-case imperfection: holds means more than 1 % stronger; at the limit means within 1 % (a tie, inside the model’s uncertainty); weaker means below.</dd>
+        </div>
+        <div>
+          <dt>Candidate</dt>
+          <dd>A design that was analysed but is not adopted as an optimised product. It keeps its dimension tag, for example h175 b60 c20 t1.5.</dd>
+        </div>
+        <div>
+          <dt>Nguyen et al. (2017)</dt>
+          <dd>Published four-point bending tests on Hadley zed purlins (Thin-Walled Structures 118). Tested specimen Z-W170T1.6 is the original section modelled on this site.</dd>
+        </div>
+        <div>
+          <dt>Nguyen et al. (2026, preprint)</dt>
+          <dd>Nguyen, Qadir, English and Hajirasouliha: tests and FE analyses of Hadley beams with complex longitudinal stiffeners (SSRN preprint 7411760, not yet peer reviewed). Its FE models use a 1.55t imperfection, the size that governs the designs on this site. Two of its UltraBEAM™2 tests are in the validation set.</dd>
+        </div>
+        <div>
+          <dt>Optimised_UltraZED™2</dt>
+          <dd>The lightest optimised design that holds, named after the catalogue section it replaces, for example Optimised_UltraZED™2 170160.</dd>
+        </div>
+        <div>
+          <dt>Plug-in (Abaqus)</dt>
+          <dd>Python add-on menus inside Abaqus/CAE that build the models, run the search and draw the results.</dd>
+        </div>
+        <div>
+          <dt>Purlin / side rail</dt>
+          <dd>A roof member that spans between rafters and carries the roof sheeting; a side rail does the same job for wall cladding.</dd>
+        </div>
+        <div>
+          <dt>Robot Structural Analysis</dt>
+          <dd>Autodesk structural analysis and design software, used here to check the warehouse frame with the original and optimised purlins.</dd>
+        </div>
+        <div>
+          <dt>Roll forming</dt>
+          <dd>Bending flat steel strip into a section shape by passing it through a series of rollers.</dd>
+        </div>
+        <div>
+          <dt>UltraBEAM™2</dt>
+          <dd>Hadley’s UltraBEAM™2 section range. Two published tests on it are in the validation set.</dd>
+        </div>
+        <div>
+          <dt>UltraZED™2</dt>
+          <dd>Hadley’s UltraZED™2 purlin range. Sections are named by a catalogue code, for example UltraZED™2 170160.</dd>
+        </div>
+      </dl>
+    </section>
+    <section>
+      <h2>Software and web abbreviations</h2>
+      <dl>
+        <div>
+          <dt>CAE</dt>
+          <dd>Computer-aided engineering. Abaqus/CAE is the modelling and post-processing interface.</dd>
+        </div>
+        <div>
+          <dt>CC BY</dt>
+          <dd>Creative Commons Attribution, a licence label used for some assets on the Pipeline tools page.</dd>
+        </div>
+        <div>
+          <dt>CSS / HTML</dt>
+          <dd>Cascading Style Sheets / HyperText Markup Language. CSS controls the appearance, and HTML structures the pages.</dd>
+        </div>
+        <div>
+          <dt>GUI</dt>
+          <dd>Graphical user interface. The browser-based hub for exploring the models and results.</dd>
+        </div>
+        <div>
+          <dt>SVG</dt>
+          <dd>Scalable Vector Graphics. A vector format used for charts and cross-section diagrams.</dd>
+        </div>
+      </dl>
+    </section>
+  </div>
+</main>
+</body>
+</html>

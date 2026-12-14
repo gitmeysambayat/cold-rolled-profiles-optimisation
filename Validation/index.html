@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Abaqus GMNIA models of cold-formed steel beams and columns validated against 51 published full-scale tests in 10 section families.">
+<title>Validation | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>FE validation explorer</h1>
+        <p>Geometrically and materially nonlinear analysis with imperfections (GMNIA) in Abaqus against published full-scale tests: <span id="subFam">10</span> section families, mean error <span id="subMean">+0.4&nbsp;%</span></p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a class="on" href="../Validation/index.html" aria-current="page">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="col left">
+      <div class="card" id="cardInputs">
+        <h2>Inputs</h2>
+        <div class="field"><label for="famSel">Family</label><select id="famSel"></select></div>
+        <div class="field"><label for="testSel">Specimen</label><select id="testSel"></select></div>
+        <div class="navrow">
+          <button id="btnPrev" title="Previous specimen (Left arrow)">&#8249; Prev</button>
+          <button id="btnNext" title="Next specimen (Right arrow)">Next &#8250;</button>
+          <span class="pos" id="posText"></span>
+        </div>
+      </div>
+
+      <div class="card" id="cardSection">
+        <h2>Cross-section</h2>
+        <div class="grow" id="secBox"></div>
+        <div class="dims" id="secDims"></div>
+        <div class="stdims" id="secStiff"></div>
+        <div class="secnote" id="secNote"></div>
+      </div>
+
+      <div class="card" id="cardSetup">
+        <h2>Test set-up: boundary and loading conditions</h2>
+        <div class="rigbox" id="rigBox"></div>
+        <div id="setupRows"></div>
+      </div>
+    </section>
+
+    <section class="col mid">
+      <div class="card" id="cardResponse">
+        <div class="cardhead">
+          <h2 id="respTitle">Structural response</h2>
+          <div class="btnbar">
+            <span class="note" id="plotNote"></span>
+            <button class="primary" id="btnPlot" title="Show only the selected test">Plot</button>
+            <button id="btnAdd" title="Keep this curve when you select another test">Add curve</button>
+            <button class="danger" id="btnClear" title="Remove the added curves">Clear</button>
+            <button id="btnSvg" title="Download the plot as an SVG file">Export SVG</button>
+          </div>
+        </div>
+        <div class="grow" id="plotBox"></div>
+        <div class="plotnote" id="curveNote"></div>
+      </div>
+
+      <div class="card" id="cardContours">
+        <h2>FE model and failure modes</h2>
+        <div class="femodel" id="feModel"></div>
+        <div class="grow" id="figBox"></div>
+        <div class="fignote" id="figNote"></div>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card" id="cardResult">
+        <h2 id="resTitle">Benchmarking results</h2>
+        <div class="tiles" id="tiles"></div>
+        <div class="resnote" id="resNote"></div>
+        <div class="source" id="resSrc"></div>
+        <div class="resfoot" id="resFoot"></div>
+      </div>
+
+      <div class="card" id="cardStrip">
+        <h2>All validated tests</h2>
+        <div class="grow" id="stripBox"></div>
+      </div>
+
+      <div class="card" id="cardFamilies">
+        <h2>Validated families and benchmarks</h2>
+        <div class="ftable">
+          <div class="fscroll" id="famScroll"></div>
+        </div>
+        <div class="foot">Validated: FE/test within &#177;10 %. Mean error: mean FE/test minus 1.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged picture"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><div class="lbcap" id="lbCap"></div></div>
+
+<script src="data/families.js"></script>
+<script src="data/tests.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

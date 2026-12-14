@@ -1,0 +1,42 @@
+/* The final tab shares the available space with the module title and KPIs. */
+.top .modnav {
+  min-width: 0;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+
+/* twelve links: slightly tighter tabs so the last one stays visible */
+.top .modnav a {
+  padding: 6px 7px;
+}
+
+
+/* Accessibility, shared by the seven module pages */
+/* links inside running text are underlined, so they are not told apart by colour alone */
+.main a:not([class]) { text-decoration: underline; text-underline-offset: 2px; }
+/* a visible keyboard focus on every control */
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+/* the skip link moves focus to the main region: no frame around the whole page */
+#main:focus, #main:focus-visible { outline: none; }
+/* skip link: off screen until it takes keyboard focus */
+.skip {
+  position: absolute; left: 8px; top: -60px; z-index: 1000;
+  padding: 8px 14px; border-radius: 8px; background: #111827; color: #fff; font-weight: 700; font-size: 13px;
+}
+.skip:focus { top: 8px; }
+.noscript { margin: 0; padding: 10px 18px; background: #fef3c7; color: #78350f; font-weight: 700; }
+
+/* phones held upright: the one-screen dashboards are too small to read there, so the page says what to do */
+@media (max-width: 760px) and (orientation: portrait) {
+  body::after {
+    content: "Made for a desktop or laptop screen. Turn the phone sideways, or open this page on a larger screen.";
+    position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 900; pointer-events: none;
+    padding: 10px 14px; border-radius: 10px; background: #111827; color: #fff;
+    font: 700 13px/1.4 Arial, Helvetica, sans-serif; text-align: center;
+  }
+}

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Manufacturing-aware optimisation of cold-rolled zed purlins by a Gaussian-process surrogate search and a particle swarm benchmark, each design confirmed by FE.">
+<title>Optimisation | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="assets/css/campaigns.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Optimisation</h1>
+        <p>Manufacturing-aware structural optimisation of cold-rolled purlins by AI-informed surrogate modelling and particle swarm searches for lighter, more efficient profiles</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a class="on" href="../Optimisation/index.html" aria-current="page">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- left -->
+    <section class="col left">
+      <div class="card" id="inputsCard">
+        <h2>Inputs</h2>
+        <div class="field"><label for="campSel">Study</label><select id="campSel"></select></div>
+        <div class="field"><label for="desSel">Design</label><select id="desSel"></select></div>
+        <div class="field"><label>Geometric imperfection</label>
+          <div class="seg" id="basisSeg">
+            <button data-b="both" class="on">Both: 0.94t and 1.55t</button>
+            <button data-b="0.94" class="b94">0.94t only</button>
+            <button data-b="1.55" class="b155">1.55t only</button>
+          </div>
+        </div>
+        <p class="explain" id="explain"></p>
+        <div class="navrow">
+          <button id="prevBtn" title="Previous design (Left arrow)">&#8592; Prev</button>
+          <button id="nextBtn" title="Next design (Right arrow)">Next &#8594;</button>
+          <button id="bestBtn" title="Lightest design that holds by more than 1 % at the chosen sizes">Lightest that holds</button>
+          <span class="pos" id="posText"></span>
+        </div>
+      </div>
+
+      <div class="card" id="sectionCard">
+        <h2>Cross-section <span class="lab" id="secLab"></span></h2>
+        <div class="grow" id="secBox"></div>
+        <div id="dimTable"></div>
+      </div>
+
+      <div class="card" id="campCard">
+        <h2>Study</h2>
+        <div id="campInfo"></div>
+      </div>
+
+      <div class="card" id="srcCard">
+        <h2>Sources and benchmark</h2>
+        <div id="srcList" class="srclist"></div>
+      </div>
+    </section>
+
+    <!-- centre -->
+    <section class="col mid">
+      <div class="card" id="spaceCard">
+        <div class="cardhead">
+          <h2>Design space: weight against moment capacity <span class="lab" id="spaceLab"></span></h2>
+          <div class="btnbar">
+            <div class="seg" id="ySeg"><button data-y="ratio" class="on">Relative to original</button><button data-y="kNm">kN m</button></div>
+            <button id="spaceSvg">Export SVG</button>
+          </div>
+        </div>
+        <div class="grow" id="spaceBox"></div>
+      </div>
+      <div class="pair">
+        <div class="card" id="progCard">
+          <div class="cardhead">
+            <h2 id="progTitle">Search method</h2>
+            <div class="seg" id="progSeg"><button data-p="race" class="on">GP vs PSO</button><button data-p="camp">This study</button></div>
+          </div>
+          <div class="toolrow"><span class="note" id="progNote"></span><button id="progSvg">Export SVG</button></div>
+          <div class="grow" id="progBox"></div>
+          <div id="raceTable"></div>
+        </div>
+        <div class="card" id="respCard">
+          <div class="cardhead">
+            <h2 id="respTitle">Imperfection cases</h2>
+            <div class="seg" id="respSeg"><button data-r="bars" class="on">Peak moments</button><button data-r="curves">Moment-displacement</button></div>
+          </div>
+          <div class="toolrow">
+            <div class="btnbar" id="curveBtns"><button class="primary" id="plotBtn">Plot</button><button id="addBtn">Add curve</button><button class="danger" id="clearBtn">Clear</button></div>
+            <span class="note" id="respNote"></span>
+            <button id="respSvg">Export SVG</button>
+          </div>
+          <div class="grow" id="respBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- right -->
+    <section class="col right">
+      <div class="card" id="resultCard">
+        <h2>Result <span class="lab" id="resLab"></span></h2>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="card" id="impCard">
+        <h2>Moment capacity (GMNIA) by imperfection <span class="nt">(kN m)</span></h2>
+        <div id="impTable"></div>
+      </div>
+      <div class="card" id="allCard">
+        <h2>All studies: lightest section that holds</h2>
+        <div class="ftable" style="flex:none"><table class="fam camp" id="allTable"></table></div>
+        <div class="grow" id="saveBox"></div>
+        <div class="foot" id="allFoot"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<script src="data/campaigns.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

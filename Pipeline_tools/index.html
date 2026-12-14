@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The software, standards and methods behind each step of the pipeline, from published tests to FE-verified designs.">
+<title>Pipeline tools | Cold-rolled profiles</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="tools.css">
+</head>
+<body class="tools-page">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<header class="top">
+  <a class="project-name" href="../index.html">Cold-rolled profiles</a>
+  <nav class="modnav" aria-label="Pages">
+    <a href="../index.html">Front cover</a>
+    <a href="../overview.html">Overview</a>
+    <a href="../Validation/index.html">Validation</a>
+    <a href="../Section_explorer/index.html">Section explorer</a>
+    <a href="../Parametric_study/index.html">Parametric study</a>
+    <a href="../Optimisation/index.html">Optimisation</a>
+    <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+    <a href="../Surrogate/index.html">Surrogate</a>
+    <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+    <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+    <a class="on" href="index.html" aria-current="page">Pipeline tools</a>
+    <a href="../Glossary/index.html">Glossary</a>
+  </nav>
+</header>
+
+<main id="main" class="tools-wrap">
+  <div class="tools-intro">
+    <h1>Pipeline tools</h1>
+    <p>From published tests and buildable sections to FE-verified designs, with the results brought together in one offline GUI.</p>
+  </div>
+
+  <ol class="workflow" aria-label="Tools in the four workflow stages">
+    <li class="stage s1">
+      <h2>1 <span>Validate</span></h2>
+      <ul class="tool-list">
+        <li>
+          <h3>Abaqus/Standard</h3>
+          <p>Linear buckling and nonlinear shell analysis (GMNIA), benchmarked against published full-scale tests.</p>
+        </li>
+        <li>
+          <h3>Abaqus/CAE plug-in</h3>
+          <p>Builds parametric models and helps rerun checks on new section geometries.</p>
+        </li>
+      </ul>
+      <div class="stage-links"><a href="../Validation/index.html">Validation</a></div>
+    </li>
+    <li class="stage s2">
+      <h2>2 <span>Screen</span></h2>
+      <ul class="tool-list">
+        <li>
+          <h3>Eurocode 3 · EN 1993-1-3</h3>
+          <p>Checks applicability and estimates bending resistance to rank the candidate sections.</p>
+        </li>
+        <li>
+          <h3>Python geometry and roll-forming rules</h3>
+          <p>Generates stiffened zeds and flags sections against provisional manufacturing limits.</p>
+        </li>
+      </ul>
+      <div class="stage-links"><a href="../Section_explorer/index.html">Section explorer</a></div>
+    </li>
+    <li class="stage s3">
+      <h2>3 <span>Search</span></h2>
+      <ul class="tool-list">
+        <li class="with-mark">
+          <img src="../assets/logos/scikit-learn_logo.svg" alt="">
+          <div><h3>scikit-learn</h3><p>Fits a Gaussian process to FE results and estimates capacity and uncertainty for the next-run selection.</p></div>
+        </li>
+        <li>
+          <h3>Particle swarm optimisation (PSO)</h3>
+          <p>Found the lead section after 199 FE analyses (39 solver hours). The Gaussian-process search reached the same weight after 70 FE analyses (15.8 solver hours), with its design at the strength limit. PSO took about 2.5 times as long.</p>
+        </li>
+        <li>
+          <h3>Hyperion2 HPC · Slurm</h3>
+          <p>Schedules batches of Abaqus analyses for the parametric study.</p>
+        </li>
+      </ul>
+      <div class="stage-links"><a href="../Optimisation/index.html">Optimisation</a><a href="../Surrogate/index.html">Surrogate</a><a href="../Parametric_study/index.html">Parametric study</a></div>
+    </li>
+    <li class="stage s4">
+      <h2>4 <span>Prove</span></h2>
+      <ul class="tool-list">
+        <li>
+          <h3>pyCUFSM</h3>
+          <p>Generates finite-strip signature curves and local, distortional and global buckling modes.</p>
+        </li>
+        <li>
+          <h3>AISI S100-16 · Direct Strength Method</h3>
+          <p>Uses the elastic buckling results to compare nominal bending strengths.</p>
+        </li>
+        <li>
+          <h3>Abaqus confirmation</h3>
+          <p>Checks sensitivity to geometrical imperfections and mesh refinement, and compares stiffness.</p>
+        </li>
+      </ul>
+      <div class="stage-links"><a href="../Buckling_and_DSM/index.html">Buckling and DSM</a><a href="../Confirm_and_prove/index.html">Confirm and prove</a></div>
+    </li>
+  </ol>
+
+  <section class="stack" aria-labelledby="software">
+    <h2 id="software">Software used</h2>
+    <ul class="stack-grid">
+      <li class="tool-card text-only"><div><h3>Abaqus 2025 (SIMULIA)</h3><p>Abaqus/Standard and Abaqus/CAE: linear buckling and nonlinear shell models (GMNIA), with the parametric and checking plug-ins.</p></div></li>
+      <li class="tool-card text-only"><div><h3>Autodesk Robot Structural Analysis Professional 2025</h3><p>The whole-warehouse model and member checks to EN 1993-1-1 with the UK National Annex.</p></div></li>
+      <li class="tool-card text-only"><div><h3>Slurm on the HPC</h3><p>Queues and runs batches of Abaqus analyses on the high-performance computer.</p></div></li>
+      <li class="tool-card text-only"><div><h3>Python with pyCUFSM</h3><p>Scripts for section generation, job control, the surrogate search and finite-strip analysis; libraries below.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="stack" aria-labelledby="foundation">
+    <h2 id="foundation">Tools used across the pipeline</h2>
+    <ul class="stack-grid">
+      <li class="tool-card"><img src="../assets/logos/python_logo.svg" alt=""><div><h3>Python</h3><p>Automates section generation, Abaqus jobs, optimisation and results extraction.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/numpy_mark.svg" alt=""><div><h3>NumPy</h3><p>Handles numerical arrays for section geometry, FE data and surrogate inputs.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/scipy_logo.svg" alt=""><div><h3>SciPy</h3><p>Provides Latin hypercube sampling and probability calculations for candidate selection.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/shap_logo_small.png" alt=""><div><h3>SHAP</h3><p>Uses Shapley values to explain which inputs drive the surrogate’s predictions.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/xgboost_logo.png" alt=""><div><h3>XGBoost</h3><p>Cross-checks the Gaussian process’s feature ranking.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/matplotlib_logo.svg" alt=""><div><h3>Matplotlib</h3><p>Generates section and FE plots from the Python scripts.</p></div></li>
+      <li class="tool-card"><a class="image-link" href="https://github.com/" aria-label="GitHub website"><img src="../assets/logos/github.svg" alt=""></a><div><h3>GitHub</h3><p>Provides the hub for the browser-based results and engineering tools.</p></div></li>
+      <li class="tool-card"><img src="../assets/logos/html5.svg" alt=""><div><h3>HTML, CSS, JavaScript and SVG</h3><p>Render the interactive pages, charts and DSM calculations locally in a browser.</p></div></li>
+    </ul>
+  </section>
+
+  <div class="extras">
+    <section class="stack" aria-labelledby="support">
+      <h2 id="support">Testing and optional reporting</h2>
+      <ul class="stack-grid">
+        <li class="tool-card"><img src="../assets/logos/pytest_logo.svg" alt=""><div><h3>pytest</h3><p>Tests geometry, Eurocode screening, finite-strip calculations and the pipeline.</p></div></li>
+        <li class="tool-card"><img src="../assets/logos/pandas.svg" alt=""><div><h3>pandas</h3><p>Listed as an optional dependency for Python reporting.</p></div></li>
+      </ul>
+    </section>
+    <section class="stack" aria-labelledby="potential">
+      <h2 id="potential">Potential extension</h2>
+      <ul class="stack-grid">
+        <li class="tool-card"><img src="../assets/logos/pytorch_icon.png" alt=""><div><h3>PyTorch</h3><p>A candidate for future neural-network surrogates. The demonstrated search uses scikit-learn.</p></div></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer class="tools-foot">
+    <a href="../Robot_warehouse/index.html">‹ Robot warehouse</a>
+    <p>HTML5 logo by <a href="https://www.w3.org/">W3C</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>). Abaqus and SIMULIA are trademarks of Dassault Systèmes; Autodesk and Robot are registered trademarks or trademarks of Autodesk, Inc.; Slurm is a trademark of SchedMD LLC. This work is not affiliated with or endorsed by them.</p>
+  </footer>
+</main>
+</body>
+</html>

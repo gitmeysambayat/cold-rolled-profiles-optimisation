@@ -1,0 +1,52 @@
+family,specimen,quantity,unit,test_peak,fe_peak,fe_over_test
+Hadley UltraZED™2 zed beams,Z-W145T1.5,Moment per beam,kN m,9.5,9.06,0.954
+Hadley UltraZED™2 zed beams,Z-W145T2.0,Moment per beam,kN m,12.35,12.66,1.025
+Hadley UltraZED™2 zed beams,Z-W170T1.6,Moment per beam,kN m,12.54,12.01,0.958
+Hadley UltraZED™2 zed beams,Z-W200T1.2,Moment per beam,kN m,10.75,10.57,0.983
+Hadley UltraZED™2 zed beams,Z-W200T1.8,Moment per beam,kN m,17.19,18.31,1.065
+Hadley UltraZED™2 zed beams,Z-W200T2.5,Moment per beam,kN m,22.2,22.91,1.032
+Hadley UltraZED™2 zed beams,Z-W255T2.5,Moment per beam,kN m,31.98,32.18,1.006
+Channel columns,A1000-a,Axial load,kN,99.8,89.85,0.9
+Channel columns,A1000-b,Axial load,kN,98.3,89.85,0.914
+Channel columns,A1000-c,Axial load,kN,98.7,89.85,0.91
+Channel columns,B1000-a,Axial load,kN,113.8,110.22,0.969
+Channel columns,B1000-b,Axial load,kN,110.3,110.22,0.999
+Channel columns,B1000-c,Axial load,kN,107.7,110.22,1.023
+Channel columns,B1500-a,Axial load,kN,103.8,103.33,0.995
+Channel columns,B1500-b,Axial load,kN,107.9,103.33,0.958
+Channel columns,B1500-c,Axial load,kN,106.2,103.33,0.973
+Channel columns,B2000-a,Axial load,kN,99.6,93.54,0.939
+Channel columns,B2000-b,Axial load,kN,101.6,93.54,0.921
+Channel columns,C1000-b,Axial load,kN,43.8,45.1,1.03
+Channel columns,C1000-c,Axial load,kN,42.7,45.1,1.056
+Channel columns,D1000-a,Axial load,kN,109.0,108.4,0.994
+Channel columns,D1000-b,Axial load,kN,110.8,108.4,0.978
+Channel columns,D1000-c,Axial load,kN,109.3,108.4,0.992
+Channel columns,D1500-a,Axial load,kN,95.0,100.0,1.053
+Channel columns,D1500-b,Axial load,kN,98.2,100.0,1.018
+Channel columns,D1500-c,Axial load,kN,99.6,100.0,1.004
+Channel columns,D2000-a,Axial load,kN,90.8,85.4,0.941
+Channel columns,D2000-c,Axial load,kN,89.6,85.4,0.953
+Back-to-back channel beams,A230-1,Moment per beam,kN m,23.72,23.17,0.977
+Back-to-back channel beams,A230-2,Moment per beam,kN m,23.79,23.17,0.974
+Back-to-back channel beams,B270-2,Moment per beam,kN m,28.34,31.1,1.097
+Back-to-back channel beams,C180-1,Moment per beam,kN m,17.43,17.78,1.02
+Back-to-back channel beams,C180-2,Moment per beam,kN m,17.24,17.78,1.031
+V-stiffened channel beams,LWS-0.48-B4,Moment per channel,kN m,1.029,0.978,0.95
+V-stiffened channel beams,LWS-1.2-B4,Moment per channel,kN m,3.807,4.099,1.077
+Z-purlins,Z14620,Moment per beam,kN m,11.54,11.41,0.989
+Z-purlins,Z17613,Moment per beam,kN m,7.03,6.88,0.979
+Z-purlins,Z17625,Moment per beam,kN m,19.77,19.88,1.006
+Z-purlins,Z20620,Moment per beam,kN m,15.62,15.55,0.996
+Z-purlins,Z24620,Moment per beam,kN m,20.33,20.71,1.019
+Z-purlins,Z30718,Moment per beam,kN m,19.13,20.73,1.084
+Lipped C beams,LC1-a,Moment per beam,kN m,5.6,6.04,1.079
+Lipped C beams,LC10-a,Moment per beam,kN m,5.41,5.46,1.009
+Lipped C beams,LC14-a,Moment per beam,kN m,10.3,11.29,1.096
+Stiffened C columns,WS-13,Axial load,kN,66.7,69.6,1.043
+SupaCee beams,Mw-SC15012,Moment per beam,kN m,6.56,7.07,1.078
+SupaCee beams,Mw-SC20015,Moment per beam,kN m,13.7,13.79,1.007
+C and Z beams with panel,D11.5Z082-3E4W,Moment per beam,kN m,26.35,28.49,1.081
+C and Z beams with panel,D8C054-7E6W,Moment per beam,kN m,5.48,5.71,1.042
+Hadley UltraBEAM™2 channel beams,C-W145T2.0,Moment per beam,kN m,12.46,12.4,0.995
+Hadley UltraBEAM™2 channel beams,C-W200T1.2,Moment per beam,kN m,8.82,9.24,1.048

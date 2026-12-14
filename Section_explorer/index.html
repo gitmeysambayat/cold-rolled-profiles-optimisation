@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every buildable stiffened zed section checked analytically to EN 1993-1-3 and against provisional manufacturing limits: the design pool for the searches.">
+<title>Section explorer | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Section explorer (analytical, EN 1993-1-3)</h1>
+        <p>Eurocode 3 and manufacturing constraints define the design pool. GP and PSO select Abaqus runs; SHAP explains which dimensions matter.</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a class="on" href="../Section_explorer/index.html" aria-current="page">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main se">
+    <section class="col se-left">
+      <div class="card" id="cardInputs">
+        <h2>Inputs</h2>
+        <div class="field"><label for="modelSel">Model</label><select id="modelSel" title="Design spaces screened on this page">
+          <option value="z170" selected>UltraZED&#8482;2 170160 design space</option>
+        </select></div>
+        <div class="slider"><label for="inH">Depth h</label><input type="range" id="inH"><span class="val" id="valH"></span></div>
+        <div class="slider"><label for="inB">Top flange b1</label><input type="range" id="inB"><span class="val" id="valB"></span></div>
+        <div class="slider"><label for="inC">Top lip c1</label><input type="range" id="inC"><span class="val" id="valC"></span></div>
+        <div class="slider"><label>Thickness t</label><div class="seg" id="segT"></div></div>
+        <div class="derived" id="derived"></div>
+        <div class="inrow">
+          <button id="btnOrig" title="Show the original section UltraZED&#8482;2 170160 (tested specimen Z-W170T1.6)">Original</button>
+          <button id="btnBest" title="Lightest section within the limits whose EN 1993-1-3 estimate is at least the original's">Analytical</button>
+          <button id="btnFeWin" title="Optimised_UltraZED&#8482;2 170160: lightest FE-analysed section that holds by more than 1 % with 0.94t and 1.55t">Optimised</button>
+          <button id="btnGpWin" title="Lightest section that holds, found by the surrogate in fewer FE runs">Surrogate route</button>
+        </div>
+      </div>
+
+      <div class="card" id="cardSection">
+        <div class="cardhead">
+          <h2>Cross-section</h2>
+          <label class="chk" title="Draw the original section dashed behind the selected one"><input type="checkbox" id="chkOverlay" checked> Original dashed</label>
+        </div>
+        <div class="grow" id="secBox"></div>
+        <div class="dims" id="secDims"></div>
+        <div class="stdims" id="secStiff"></div>
+        <div class="secnote" id="secNote"></div>
+      </div>
+    </section>
+
+    <section class="col se-mid">
+      <div class="card" id="cardScatter">
+        <div class="cardhead">
+          <h2 id="scTitle">All sections: weight against moment estimate</h2>
+          <div class="btnbar">
+            <span class="note">Colour</span>
+            <div class="seg" id="segColour">
+              <button data-c="check">Check result</button>
+              <button data-c="t" class="on">Thickness</button>
+            </div>
+            <label class="chk" title="Mark the designs analysed with FE in the UltraZED&#8482;2 170160 Gaussian-process search"><input type="checkbox" id="chkFe" checked> FE-analysed designs</label>
+            <button id="btnSvg" title="Download the plot as an SVG file">Export SVG</button>
+          </div>
+        </div>
+        <div class="legendrow" id="legend"></div>
+        <div class="grow" id="scBox"></div>
+        <div class="plotnote" id="scNote">Up and to the left is more materially efficient: more moment for less steel. Click a point to select it.</div>
+      </div>
+
+      <div class="card" id="cardCompare">
+        <h2>Analytical pick vs optimised design</h2>
+        <div class="cmp" id="cmpBox"></div>
+      </div>
+
+      <div class="card" id="cardBest">
+        <div class="cardhead">
+          <h2>Lightest sections with an estimate at least the original's</h2>
+          <span class="note small muted" id="bestNote"></span>
+        </div>
+        <table class="best" id="bestTable">
+          <thead><tr><th style="width:34px">#</th><th>Depth h</th><th>Flange b1</th><th>Lip c1</th><th>t</th><th>Weight (kg/m)</th><th>Lighter</th><th>M<sub>c,Rd</sub> estimate</th><th style="width:220px">FE, weaker of &#177; (0.94t / 1.55t)</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="col se-right">
+      <div class="card" id="cardResult">
+        <h2 id="resTitle">Selected section</h2>
+        <div class="tiles se" id="tiles"></div>
+        <div class="caution"><b>Screening estimate, not a design check.</b> The EN 1993-1-3 effective-section M<sub>c,Rd</sub> sorts candidates before FE; conservative against the test (<span id="ratioTxt"></span>). The AI-informed search picks what to analyse; FE confirms.</div>
+      </div>
+
+      <div class="card" id="cardChecks">
+        <h2>Checks</h2>
+        <table class="checks" id="chkTable"></table>
+        <div class="foot" id="chkFoot">Manufacturing limits are provisional until agreed with Hadley.</div>
+      </div>
+
+      <div class="card" id="cardFe">
+        <h2>FE result</h2>
+        <div class="fe-box" id="feBox"></div>
+      </div>
+
+      <div class="card" id="cardSrc">
+        <h2>Sources</h2>
+        <div class="source" id="srcBox" style="margin-top:0;padding-top:0;border-top:none"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="tip" id="tip"></div>
+
+<script src="data/sections.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

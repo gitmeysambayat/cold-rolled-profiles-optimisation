@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The FE evidence behind each check on an optimised section: imperfection, finer mesh, cold work, stiffness, elastic buckling, manufacturing sign-off and full-scale tests.">
+<title>Confirm and prove | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Confirm and prove</h1>
+        <p>Lighter, more efficient structural profiles, checked for worst-case geometric imperfection and EN 1993-1-3, ready to validate experimentally in full-scale tests</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a class="on" href="../Confirm_and_prove/index.html" aria-current="page">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="col left">
+      <div class="card" id="cardChecks">
+        <div class="cardhead"><h2>Checks <span class="lab" id="chkTitle"></span></h2><span class="note" id="chkCount"></span></div>
+        <ol class="steps" id="steps"></ol>
+      </div>
+      <div class="card" id="cardSection">
+        <h2>Cross-section <span class="lab" id="secTitle"></span></h2>
+        <div class="grow" id="secBox"></div>
+        <div class="legendrow" id="secLegend"></div>
+        <div id="dimTable"></div>
+      </div>
+    </section>
+
+    <section class="col mid">
+      <div class="card" id="cardEvidence">
+        <div class="cardhead">
+          <h2 id="evTitle"></h2>
+          <div class="btnbar"><span class="note" id="evHint"></span><span class="badge" id="evBadge"></span><button id="btnExport">Export SVG</button></div>
+        </div>
+        <div class="grow" id="evChart"></div>
+        <div class="legendrow" id="evLegend"></div>
+        <div class="evsrc" id="evSrc"></div>
+      </div>
+      <div class="card" id="cardPics">
+        <div class="cardhead">
+          <h2 id="picHead">Pictures</h2>
+          <div class="seg" id="picSeg"><button data-v="fe" class="on">FE model</button><button data-v="plug">Abaqus plug-in</button></div>
+        </div>
+        <div class="pics" id="pics"></div>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card" id="cardInputs">
+        <h2>Inputs</h2>
+        <div class="field"><label for="modelSel">Model</label><select id="modelSel"></select></div>
+        <div class="field"><label for="checkSel">Check</label><select id="checkSel"></select></div>
+        <div class="navrow">
+          <button id="btnPrev" title="Previous check (Up arrow)">&#8249; Prev</button>
+          <button id="btnNext" title="Next check (Down arrow)">Next &#8250;</button>
+          <button id="btnReset" title="Lead design, first check">Reset</button>
+          <span class="pos" id="posText"></span>
+        </div>
+      </div>
+      <div class="card" id="cardResult">
+        <h2>Result <span class="lab" id="resTitle"></span></h2>
+        <div class="tiles" id="tiles"></div>
+        <div class="restext" id="resText"></div>
+        <div class="plugline" id="plugLine"></div>
+      </div>
+      <div class="card" id="cardStatus">
+        <h2>Status of every model</h2>
+        <div id="statusTable"></div>
+        <div class="foot">Click a cell to open that model and check. Provisional: the finer-mesh check is still to run.</div>
+      </div>
+      <div class="card" id="cardSrc">
+        <h2>Sources</h2>
+        <div class="method" id="srcText" tabindex="0" role="region" aria-label="Sources, scrollable"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged picture"><figure><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><figcaption id="lbCap"></figcaption></figure></div>
+<script src="data/sections.js"></script>
+<script src="data/evidence.js"></script>
+<script src="data/signature.js"></script>
+<script src="data/verdict.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

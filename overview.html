@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Overview of the approach in four steps (validate, screen, search, prove), the result so far, and a card for each page of the hub.">
+<title>Overview | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/home.css">
+<link rel="stylesheet" href="Pipeline_tools/tools.css">
+<link rel="stylesheet" href="assets/css/cover.css">
+</head>
+<body class="tools-page overview-page">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+<header class="top">
+  <h1 class="project-name">Overview</h1>
+  <nav class="modnav" aria-label="Pages">
+    <a href="index.html">Front cover</a>
+    <a class="on" href="overview.html" aria-current="page">Overview</a>
+    <a href="Validation/index.html">Validation</a>
+    <a href="Section_explorer/index.html">Section explorer</a>
+    <a href="Parametric_study/index.html">Parametric study</a>
+    <a href="Optimisation/index.html">Optimisation</a>
+    <a href="Buckling_and_DSM/index.html">Buckling and DSM</a>
+    <a href="Surrogate/index.html">Surrogate</a>
+    <a href="Confirm_and_prove/index.html">Confirm and prove</a>
+    <a href="Robot_warehouse/index.html">Robot warehouse</a>
+    <a href="Pipeline_tools/index.html">Pipeline tools</a>
+    <a href="Glossary/index.html">Glossary</a>
+  </nav>
+</header>
+
+<main id="main" class="wrap">
+  <!-- the result in plain words, then the approach in four steps, each with the gate it must pass -->
+  <section class="hero">
+    <div class="result">
+      <div class="eyebrow">Result so far</div>
+      <div class="headline" id="heroHead">In a smoke test: same strength, less steel</div>
+      <p class="heroText" id="heroText">A lighter, more efficient profile, optimised from the tested Hadley UltraZED™2 170160, with
+        at least the same moment capacity in FE analysis at both imperfection sizes.</p>
+      <p class="heroNote">Margin over the original: about 9 % at 0.94t and 2 % at 1.55t, which governs. Latest check (14 Dec) at +1.55t, the imperfection size used for these sections by Qadir et al. (2022) and Nguyen et al. (2026, preprint): the margin stays between 1.1 % and 1.8 % on meshes from 4 mm down to 2 mm. Corner cold work is still to run; full-scale tests come last.</p>
+    </div>
+    <ol class="strip" aria-label="The approach in four steps">
+      <li class="step s1">
+        <div class="sn">1</div>
+        <div class="sb">
+          <h2>Validate</h2>
+          <p>Validate the nonlinear Abaqus model against published full-scale tests on beams and columns.</p>
+          <div class="gate"><span>Gate</span>FE within ±10 % of each test</div>
+          <div class="sres" id="stValidate"></div>
+        </div>
+      </li>
+      <li class="step s2">
+        <div class="sn">2</div>
+        <div class="sb">
+          <h2>Screen</h2>
+          <p>Check every buildable section analytically to <span class="nw">EN 1993-1-3</span>, so a manufacturing-aware search starts from a known pool.</p>
+          <div class="gate"><span>Gate</span>code and manufacturing limits; EN&nbsp;1993-1-3 only ranks</div>
+          <div class="sres" id="stScreen"></div>
+        </div>
+      </li>
+      <li class="step s3">
+        <div class="sn">3</div>
+        <div class="sb">
+          <h2>Search</h2>
+          <p>Two optimisation searches pick the sections Abaqus analyses: an AI-informed Gaussian-process surrogate and, as the benchmark, the published particle swarm. The chosen design came from the swarm.</p>
+          <div class="gate"><span>Gate</span>lighter, and more than 1 % stronger than the original at both imperfection sizes</div>
+          <div class="sres" id="stSearch"></div>
+        </div>
+      </li>
+      <li class="step s4">
+        <div class="sn">4</div>
+        <div class="sb">
+          <h2>Prove</h2>
+          <p>Re-check the chosen design, then validate it experimentally with the manufacturer and the test laboratory.</p>
+          <div class="gate"><span>Gate</span>still as strong with a finer mesh and cold work; sign-off; full-scale tests</div>
+          <div class="sres" id="stProve"><span class="kchip"><b>4</b> of 7 checks passed</span></div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="pages">
+    <a class="pcard s1" href="Validation/index.html">
+      <div class="shot"><img src="assets/img/validation.jpg" alt="Validation page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>1 · Validate</div>
+        <h2>Abaqus models validated against published tests</h2>
+        <p>For each validated test: the structural response against the test value, the section and set-up as modelled,
+          the failure modes in the contours, and the paper's full reference.</p>
+        <div class="pfoot">
+          <div class="chips" id="valChips"></div>
+          <span class="go">Open validation</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s2" href="Section_explorer/index.html">
+      <div class="shot"><img src="assets/img/section-explorer.jpg" alt="Section explorer page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>2 · Screen</div>
+        <h2>Every section, checked analytically</h2>
+        <p>Every buildable stiffened zed by weight against its <span class="nw">EN 1993-1-3</span> moment resistance:
+          the pool every search draws from. <span class="nw">EN 1993-1-3</span> narrows the pool; the AI-informed search chooses what to analyse; FE confirms.</p>
+        <div class="pfoot">
+          <div class="chips" id="secChips"></div>
+          <span class="go">Open section explorer</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s3" href="Parametric_study/index.html">
+      <div class="shot"><img src="assets/img/parametric-study.jpg" alt="Parametric study page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>3 · Search</div>
+        <h2>A large-scale parametric study in Abaqus</h2>
+        <p>Every GMNIA model run in the searches, the particle swarm benchmark included: cross-section, moment
+          against displacement, outputs and deformed shape for the four imperfection cases.</p>
+        <div class="pfoot">
+          <div class="chips" id="parChips"></div>
+          <span class="go">Open parametric study</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s3" href="Optimisation/index.html">
+      <div class="shot"><img src="assets/img/campaigns.jpg" alt="Optimisation page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>3 · Search</div>
+        <h2>Lighter zed purlins, each checked by FE</h2>
+        <p>Each study starts from a tested Hadley UltraZED™2 section. A machine-learning surrogate (Gaussian process) and the
+          published particle swarm pick the sections to analyse; a design counts only if it is lighter and at least as strong.</p>
+        <div class="pfoot">
+          <div class="chips" id="campChips"></div>
+          <span class="go">Open optimisation</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s4" href="Buckling_and_DSM/index.html">
+      <div class="shot"><img src="assets/img/buckling-dsm.jpg" alt="Buckling and DSM page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>4 · Prove</div>
+        <h2>How the original and optimised sections buckle</h2>
+        <p>Finite strip signature curves with the local, distortional and global modes, and the AISI S100-16
+          Direct Strength Method step by step. Brace spacing and yield strength can be changed.</p>
+        <div class="pfoot">
+          <div class="chips" id="dsmChips"></div>
+          <span class="go">Open buckling and DSM</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s3" href="Surrogate/index.html">
+      <div class="shot"><img src="Surrogate/preview.jpg" alt="Surrogate page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>3 · Search</div>
+        <h2>How the AI-informed surrogate learns</h2>
+        <p>A Gaussian process fitted to every FE result so far gives a rapid prediction of the moment capacity of sections not yet
+          analysed, with its uncertainty, and picks the next run by the chance of being at least as strong times the weight saved. SHAP explains its predictions: thickness matters most, then web depth and lip length.</p>
+        <div class="pfoot">
+          <div class="chips" id="surChips"></div>
+          <span class="go">Open surrogate</span>
+        </div>
+      </div>
+    </a>
+    <a class="pcard s4" href="Confirm_and_prove/index.html">
+      <div class="shot"><img src="assets/img/confirm-prove.jpg" alt="Confirm and prove page" width="1280" height="720"></div>
+      <div class="pbody">
+        <div class="eyebrow"><i></i>4 · Prove</div>
+        <h2>The evidence behind each check</h2>
+        <p>For each design, the FE curves, buckled shapes and signature curves behind seven checks and a verdict: both imperfection
+          sizes, a finer mesh, corner cold work, stiffness, elastic buckling, then manufacturer sign-off and full-scale tests.</p>
+        <div class="pfoot">
+          <div class="chips" id="cpChips"><span class="kchip good">5.5 % lighter</span><span class="kchip"><b>8</b> models</span><span class="kchip"><b>4</b> of 7 checks passed</span></div>
+          <span class="go">Open confirm and prove</span>
+        </div>
+      </div>
+    </a>
+  </section>
+
+  <section class="lower">
+    <div class="panel nr">
+      <h2>Milestones and risks</h2>
+      <div class="cols">
+        <div>
+          <div class="sub">Next milestones</div>
+          <ol>
+            <li><b>Finish the checks</b> on the chosen design: the mesh study at +1.55t is done (it holds by 1.1 % to 1.8 %); corner cold work is still to come.</li>
+            <li><b>Manufacturing:</b> agree the roll-forming limits with Hadley. Today they are placeholders.</li>
+            <li><b>Full-scale tests</b> of the chosen section to <span class="nw">EN 1993-1-3</span> Section 9, which give the design values.</li>
+            <li><b>Toward the 15–20 % target:</b> free the web stiffeners, lip angle and radii, quantify the beneficial restraint from sheeting, and extend to the range (<span class="nw">UltraZED™2 145150</span> and <span class="nw">UltraZED™2 200250</span> already show provisional savings).</li>
+          </ol>
+        </div>
+        <div>
+          <div class="sub">Risks, and how they are handled</div>
+          <ul>
+            <li><b>Solver damping</b> can overstate strength near the peak load. Optimised designs are judged on damping-corrected values; on Validation only the re-run columns are corrected so far.</li>
+            <li><b>Imperfection size</b> changes the saving, so a design must pass at both 0.94t and 1.55t, with both signs; within 1 % of the original is at the limit, not a pass.</li>
+            <li><b>Stiffness:</b> a lighter section can be less stiff. The chosen design is slightly stiffer than the original.</li>
+            <li><b>Code limits:</b> sections outside the <span class="nw">EN 1993-1-3</span> limits are kept only for design assisted by testing.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="panel how">
+      <h2>Scope, cost and a ten-minute path</h2>
+      <p><b>Scope:</b> four dimensions of one stiffened zed (depth, flange, lip, thickness) under one load case; the web stiffeners, lip angle and radii of these complex profiles are fixed here and are the next variables. The same script already models the ten families on the Validation page.</p>
+      <p><b>Cost:</b> one surrogate search is about 88 FE analyses, some 20 hours of computing-cluster time; the swarm needed 199 analyses (39 hours) to reach the chosen design.</p>
+      <p><b>Ten minutes:</b> this page, then Confirm and prove (the chosen design, check 1), then Parametric study (its Abaqus contours).</p>
+    </div>
+    <div class="panel how">
+      <h2>How the numbers are made</h2>
+      <p>One parametric Abaqus script, written in Python, builds every FE model: S4R shells, a linear buckling analysis for
+        the shape of the initial geometric imperfection, then a geometrically and materially nonlinear analysis (GMNIA) under displacement control,
+        past the peak. The AI-informed surrogate chooses what to analyse; FE confirms which designs pass. SHAP, built on Shapley values from game theory, shows how much each parameter moves the surrogate’s prediction. The Direct Strength
+        Method compares sections; it is not an <span class="nw">EN 1993-1-3</span> resistance.</p>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>The original is UltraZED™2 170160, modelled from tested specimen Z-W170T1.6 (Nguyen et al. 2017).
+      <a href="Pipeline_tools/index.html">See the tools behind the pipeline.</a></p>
+    <p><span id="fnTarget">Its moment capacity in FE, 11.99 kN m at 0.94t and 11.80 kN m at 1.55t, is the target for every lighter design.</span></p>
+    <p>Application: the <a href="Robot_warehouse/index.html">Robot warehouse</a> page checks a whole warehouse with the original and the Optimised_ side rails<span id="fnRobot"></span>. Terms and symbols are in the <a href="Glossary/index.html">Glossary</a>.</p>
+  </footer>
+</main>
+</div>
+
+<!-- numbers come from the pages' own data files, so this page never goes out of date -->
+<script src="Validation/data/families.js"></script>
+<script src="Validation/data/tests.js"></script>
+<script src="Section_explorer/data/sections.js"></script>
+<script src="Parametric_study/data/parametric.js"></script>
+<script src="Optimisation/data/campaigns.js"></script>
+<script src="Buckling_and_DSM/data/sections.js"></script>
+<script src="Surrogate/data/surrogate.js"></script>
+<script src="Confirm_and_prove/data/sections.js"></script>
+<script src="Robot_warehouse/data/robot.js"></script>
+<script src="assets/js/home.js"></script>
+<script src="assets/js/card-popout.js"></script>
+</body>
+</html>

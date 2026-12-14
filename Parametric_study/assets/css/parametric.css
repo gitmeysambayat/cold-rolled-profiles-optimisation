@@ -1,0 +1,125 @@
+/* Parametric study page: layout on top of the shared explorer.css */
+#app{ grid-template-columns:minmax(0,1fr); }
+.modnav a{ padding:6px 9px; font-size:12px; }
+.titles h1{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+.main{ grid-template-columns:380px minmax(0,1fr) 600px; }
+.col.left{ grid-template-rows:auto minmax(0,1fr) auto; }
+.col.mid{ grid-template-rows:minmax(0,1fr) auto; }
+.col.right{ display:grid; grid-template-rows:auto minmax(0,1fr) auto; }
+
+.field{ grid-template-columns:84px minmax(0,1fr); margin-bottom:6px; }
+.navrow button{ padding:6px 9px; }
+
+.legendrow{ flex:none; display:flex; gap:14px; justify-content:center; margin-top:2px; color:var(--muted); }
+.lg{ display:inline-flex; align-items:center; gap:6px; }
+.lg i{ display:inline-block; width:22px; height:0; border-top:2px dashed #94a3b8; }
+.lg i.solid{ border-top:3px solid #334155; }
+#secDims{ margin-top:4px; }
+
+#cardModel .kv.wide{ grid-template-columns:96px minmax(0,1fr); }
+#cardModel .kv .v{ text-align:left; overflow-wrap:break-word; }
+
+/* outputs */
+.tiles{ grid-template-columns:1fr 1fr 1.15fr 1fr; }
+.tile.warn .val{ color:#b45309; }
+.kv.two{ display:grid; grid-template-columns:max-content minmax(0,1fr) max-content minmax(0,1fr); column-gap:0; margin-top:8px; }
+.kv.two .v{ padding-right:14px !important; }
+.kv.two .k{ padding-left:2px; }
+
+/* case matrix */
+.seg{ display:inline-flex; gap:2px; padding:2px; background:#f3f4f6; border:1px solid var(--line); border-radius:8px; }
+.seg button{ border:none; background:transparent; padding:4px 9px; font-size:11.5px; color:var(--muted); border-radius:6px; }
+.seg button.on{ background:#fff; color:var(--accent); font-weight:700; box-shadow:0 1px 2px rgba(17,24,39,0.10); }
+.mxwrap{ flex:1 1 auto; min-height:0; overflow:auto; border:1px solid var(--line2); border-radius:8px; }
+table.mx{ width:100%; border-collapse:collapse; font-size:12px; }
+table.mx th{ position:sticky; top:0; z-index:1; background:#fff; box-shadow:0 1px 0 var(--line); font-size:11px; color:var(--muted);
+  font-weight:700; padding:4px 6px; text-align:left; white-space:nowrap; cursor:pointer; user-select:none; }
+table.mx th.n{ text-align:right; }
+table.mx th.sa::after{ content:" \25B2"; font-size:8px; }
+table.mx th.sd::after{ content:" \25BC"; font-size:8px; }
+table.mx td{ padding:2px 6px; border-bottom:1px solid var(--line2); white-space:nowrap; }
+table.mx td.n{ text-align:right; font-variant-numeric:tabular-nums; }
+table.mx td.up{ color:#166534; background:rgba(22,163,74,0.07); }
+table.mx td.dn{ color:#991b1b; background:rgba(220,38,38,0.06); }
+table.mx td.na{ color:#cbd5e1; }
+table.mx tbody tr{ cursor:pointer; }
+table.mx tbody tr:hover td{ filter:brightness(0.97); background-color:#f8fafc; }
+table.mx tbody tr.sel td{ box-shadow:inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+table.mx tbody tr.sel td:first-child{ box-shadow:inset 3px 0 0 var(--accent), inset 0 1px 0 var(--accent), inset 0 -1px 0 var(--accent); }
+table.mx tr.base td{ font-weight:700; }
+table.mx tr.win td{ font-weight:700; }
+table.mx td.vd{ font-size:11px; }
+table.mx td.vd.pass{ color:#166534; }
+table.mx td.vd.fail{ color:#991b1b; }
+table.mx td.vd.part{ color:var(--muted); }
+table.mx td.vd.base{ color:#111827; }
+table.mx tr.win td.vd{ color:#fff; background:var(--good); border-radius:0; }
+i.cv{ display:inline-block; width:6px; height:6px; border-radius:50%; background:var(--accent); margin-right:4px; vertical-align:1px; }
+
+/* analytically / numerically */
+.vsgrid{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.vscol{ border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:#fbfcfe; display:flex; flex-direction:column; gap:4px; min-width:0; }
+.vscol.num{ border-color:rgba(22,163,74,0.35); background:rgba(22,163,74,0.04); }
+.vsh{ font-size:10.5px; text-transform:uppercase; letter-spacing:.05em; font-weight:700; color:var(--muted); }
+.vsdim{ font-weight:700; font-size:12.5px; }
+.vsbig{ font-size:18px; font-weight:700; font-variant-numeric:tabular-nums; }
+.vsbig small{ font-size:11.5px; font-weight:400; color:var(--muted); }
+.vsbig b{ font-size:12px; margin-left:4px; }
+.vscol .kv{ font-size:11.5px; }
+.vscol .kv .v{ text-align:right; }
+.vsv{ font-size:11.5px; line-height:15px; color:#374151; }
+.vslink{ align-self:flex-start; padding:3px 9px; font-size:11px; margin-top:2px; }
+.vsnote{ margin-top:7px; font-size:11.5px; line-height:15px; color:var(--muted); }
+.vsone{ margin-top:6px; font-size:12.5px; }
+.g{ color:#166534; }
+.r{ color:#991b1b; }
+b.g{ color:var(--good); }
+
+/* pictures */
+#cardContours .panels{ flex:none; }
+.empty.static{ position:static; height:150px; border:1px dashed var(--line); border-radius:10px; }
+#cardContours .panel .imgwrap{ aspect-ratio:16 / 9; }
+.vsroute{ margin-top:7px; font-size:11.5px; line-height:15px; color:#374151; }
+#cardContours .panel:first-child{ flex:1.75 1 0; }
+#cardContours .panel .imgwrap{ aspect-ratio:auto; height:178px; }
+.empty.static{ width:100%; }
+/* slider inputs, as on the Section explorer page */
+.slider{ display:grid; grid-template-columns:84px minmax(0,1fr) 62px; align-items:center; gap:8px; margin-bottom:7px; }
+.slider label{ font-size:11.5px; color:var(--muted); white-space:nowrap; }
+.slider .val{ text-align:right; font-weight:700; font-variant-numeric:tabular-nums; font-size:12.5px; }
+input[type=range]{ width:100%; accent-color:var(--accent); margin:0; }
+.slider .seg{ grid-column:2 / span 2; justify-self:start; }
+.seg button:disabled{ opacity:.35; }
+.derived{ font-size:11px; color:var(--muted); margin:0 0 7px; line-height:15px; min-height:15px; }
+#cardVs{ padding:9px 13px; }
+.vspointer{ font-size:12px; line-height:16px; color:#374151; }
+.vspointer b{ color:var(--text); }
+.mx td.damp{text-decoration:underline dotted #b45309;text-underline-offset:2px}
+/* one pass rule on every page: within 1 % of the original's target is "at the limit" (amber) */
+table.mx td.lim{ color:#92400e; background:rgba(245,158,11,0.10); }
+table.mx td.vd.limit{ color:#b45309; }
+
+/* header without partner logos; page title twice as large */
+#app{ grid-template-rows:66px minmax(0,1fr); }
+.titles h1{ font-size:34px; line-height:1.1; letter-spacing:-.01em; }
+.main{ padding:8px 12px; }   /* the 8 px the header gained, so every card keeps its height */
+/* description under the title twice as large and bold; the title ends with ":" and the
+   description runs the full width of the header below it (the page switch shares the title line) */
+#app{ grid-template-rows:auto minmax(0,1fr); }
+.top{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:24px; row-gap:0; padding:5px 18px 5px; }
+.top .brand, .top .titles{ display:contents; }
+.top .titles h1{ grid-column:1; grid-row:1; }
+.top .titles h1::after{ content:":"; }
+.top .modnav{ grid-column:2; grid-row:1; justify-self:center; }
+.top .kpis{ grid-column:3; grid-row:1; justify-self:end; }
+.top .titles p{ grid-column:1 / -1; grid-row:2; margin:0; font-size:24px; font-weight:700; line-height:1.12; color:#1f2937; letter-spacing:-.005em; }
+.main{ padding:4px 12px 6px; }   /* less padding round the cards, so they lose only 3 px of height */
+/* the page switch needs the whole first line: the chips sit at the right end of the description line */
+.top .titles p{ grid-column:1 / 3; }
+.top .kpis{ grid-row:2; grid-column:3; }
+.top .modnav{ grid-column:2 / 4; justify-self:end; }
+
+/* cross-section heading: the section name goes on its own line and may wrap, so a long product name is never cut */
+#cardSection h2{ white-space:normal; overflow:visible; }
+#cardSection h2 .lab{ display:block; margin-top:2px; line-height:1.25; }

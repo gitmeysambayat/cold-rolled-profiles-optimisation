@@ -1,0 +1,21 @@
+# Files and folders that are not part of the published site.
+# Working folders (names that start with "_" or "."), the Robot models and other local material.
+/_*/
+/.*/
+!/.github/
+/Robot Test/
+/approaches*/
+
+# Office files, archives and the pre-publish change report
+*.pptx
+*.docx
+*.xlsx
+*.zip
+*.tgz
+*.7z
+/20*_GUI_final_changes.md
+
+# Operating-system files
+Thumbs.db
+desktop.ini
+.DS_Store

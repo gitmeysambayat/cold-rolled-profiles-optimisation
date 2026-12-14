@@ -1,0 +1,121 @@
+/* Surrogate model page: additions to the shared explorer style. */
+.main{ grid-template-columns:440px minmax(0,1fr) 460px; }
+.col.left{ grid-template-rows:minmax(0,1fr) auto auto; }
+.col.mid{ grid-template-rows:minmax(0,1.15fr) minmax(0,1fr); }
+.col.right{ grid-template-rows:auto auto auto minmax(0,1fr); }
+.pair{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; min-height:0; min-width:0; }
+.field{ grid-template-columns:104px minmax(0,1fr); }
+.field .seg{ justify-self:start; }
+
+.seg{ display:inline-flex; border:1px solid #d1d5db; border-radius:8px; overflow:hidden; }
+.seg button{ border:none; border-radius:0; border-right:1px solid #d1d5db; padding:6px 10px; }
+.seg button:last-child{ border-right:none; }
+.seg button.on{ background:var(--accent-soft); color:var(--accent); font-weight:700; }
+.navrow{ flex-wrap:nowrap; margin-bottom:8px; }
+.explain{ margin:0 0 8px; font-size:10.8px; line-height:13.4px; color:var(--muted); }
+.nt{ text-transform:none; letter-spacing:0; }
+
+#desKv .v b{ font-weight:700; }
+.good{ color:var(--good); } .bad{ color:var(--bad); } .warnc{ color:#b45309; }
+
+/* learning loop */
+#loopBox{ min-height:178px; }
+.kv.setup{ flex:none; margin-top:8px; font-size:11.5px; line-height:15px; }
+.kv.setup .v{ text-align:right; white-space:normal; }
+
+/* result tiles */
+.tiles{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; }
+.tile{ min-width:0; }
+.tile .val{ overflow:hidden; text-overflow:ellipsis; }
+.tile .val.good{ color:var(--good); } .tile .val.acc{ color:var(--accent); }
+.tile .sub2{ font-size:11px; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* kernel table */
+table.kern{ width:100%; border-collapse:collapse; font-size:12px; table-layout:fixed; }
+table.kern th{ font-size:10.5px; color:var(--muted); font-weight:700; text-align:right; padding:3px 5px; border-bottom:1px solid var(--line); line-height:13px; vertical-align:bottom; }
+table.kern th:first-child, table.kern td:first-child{ text-align:left; }
+table.kern th:first-child{ width:29%; }
+table.kern td{ padding:4px 5px; border-bottom:1px solid var(--line2); text-align:right; font-variant-numeric:tabular-nums; cursor:pointer; }
+table.kern tr:hover td{ background:#f8fafc; }
+table.kern tr.sel td{ background:rgba(37,99,235,0.09); font-weight:700; }
+table.kern tr.sel td:first-child{ box-shadow:inset 3px 0 0 var(--accent); }
+table.kern td.best{ color:var(--good); }
+
+/* sources */
+.srclist{ font-size:10.5px; line-height:13px; color:#374151; }
+.src{ margin-bottom:4px; } .src:last-child{ margin-bottom:0; }
+.src .role{ font-weight:700; color:#111827; }
+.src a{ white-space:nowrap; }
+.kchip.prov{ background:#fffbeb; border-color:#fcd34d; color:#92400e; font-weight:700; }
+.plotnote{ text-align:left; line-height:14px; }
+#ardBox{ flex:none; height:150px; }
+ul.take{ margin:0; padding-left:16px; font-size:11.5px; line-height:15px; color:#374151; }
+ul.take li{ margin-bottom:4px; } ul.take li:last-child{ margin-bottom:0; }
+ul.take b{ color:#111827; }
+
+/* seven-link page switch (same block on every page) */
+#app{ grid-template-columns:minmax(0,1fr); }
+.modnav a{ padding:6px 9px; font-size:12px; }
+.titles h1{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* model status line under the model dropdown */
+.status{ margin:-2px 0 8px; font-size:11.5px; line-height:15px; color:#374151; }
+.badge{ display:inline-block; padding:1px 8px; border-radius:999px; font-weight:700; font-size:10.5px; border:1px solid var(--line); white-space:nowrap; margin-right:6px; }
+.badge.good{ background:rgba(22,163,74,0.08); color:#166534; border-color:rgba(22,163,74,0.3); }
+.badge.warn{ background:rgba(245,158,11,0.10); color:#92400e; border-color:rgba(245,158,11,0.35); }
+.badge.info{ background:rgba(37,99,235,0.08); color:var(--accent); border-color:rgba(37,99,235,0.3); }
+.badge.grey{ background:#f3f4f6; color:#4b5563; border-color:#e5e7eb; }
+#inputsCard .field{ margin-bottom:6px; }
+#desKv{ font-size:11.5px; }
+/* "How it was chosen": its label is short, so the value borrows the unused part of the label column;
+   the longest text then stays on two lines and the cards below keep their height */
+#desKv .v.wide{ margin-left:-48px; }
+.tile .val.warnv{ color:#b45309; }
+
+/* inputs card top left (12 Dec): the column with the inputs is shown on the left; content reads left to right */
+.main{ direction:rtl; }
+.main > *{ direction:ltr; }
+
+/* 12 Dec review round: a little tighter so the right-hand cards fit at 1080 px */
+ul.take li{ margin-bottom:2px; }
+#inputsCard .explain{ margin-bottom:5px; }
+#kernFoot{ margin-top:4px; }
+
+/* 13 Dec keyword round: keep the takeaways inside their card at 1080 px */
+ul.take li{ margin-bottom:0; line-height:1.32; }
+
+/* header without partner logos; page title twice as large */
+#app{ grid-template-rows:66px minmax(0,1fr); }
+.titles h1{ font-size:34px; line-height:1.1; letter-spacing:-.01em; }
+.main{ padding:8px 12px; }   /* the 8 px the header gained, so every card keeps its height */
+
+/* description under the title twice as large and bold; the title ends with ":" and the
+   description runs the full width of the header below it (the page switch shares the title line) */
+#app{ grid-template-rows:auto minmax(0,1fr); }
+.top{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:24px; row-gap:0; padding:5px 18px 5px; }
+.top .brand, .top .titles{ display:contents; }
+.top .titles h1{ grid-column:1; grid-row:1; }
+.top .titles h1::after{ content:":"; }
+.top .modnav{ grid-column:2; grid-row:1; justify-self:center; }
+.top .kpis{ grid-column:3; grid-row:1; justify-self:end; }
+.top .titles p{ grid-column:1 / -1; grid-row:2; margin:0; font-size:24px; font-weight:700; line-height:1.12; color:#1f2937; letter-spacing:-.005em; }
+.main{ padding:4px 12px 6px; }   /* less padding round the cards, so they lose only 3 px of height */
+
+ul.take li{ line-height:1.26; }   /* takeaways keep inside their card with the taller header */
+
+/* 13 Dec: SHAP / length-scale switch in the "Which inputs matter" card */
+#ardCard .cardhead{ margin-bottom:4px; }
+.seg.sm button{ padding:3px 8px; font-size:11.5px; }
+.seg button:disabled{ color:#9ca3af; cursor:not-allowed; background:#f9fafb; }
+#ardBox{ height:156px; }
+#ardCard:has([data-a="shap"].on) #ardBox{ height:182px; }
+#ardCard:has([data-a="shap"].on) #ardFoot{ display:none; }
+#ardSeg{ flex:none; }
+#ardCard .cardhead h2{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+
+/* 13 Dec product names: long headings shrink, the export button stays inside the card */
+#looCard .cardhead h2{ flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#looCard .cardhead .btnbar{ flex:none; }
+
+/* 13 Dec: kernel buttons say "kernel (GP)"; slightly tighter so they fit */
+#kSeg button{ padding:6px 8px; }

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Finite strip signature curves and the AISI S100-16 Direct Strength Method for the original and optimised zed sections.">
+<title>Buckling and DSM | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Buckling and DSM explorer</h1>
+        <p>Finite strip buckling and AISI S100-16 DSM, original and optimised zeds</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a class="on" href="../Buckling_and_DSM/index.html" aria-current="page">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="col left">
+      <div class="card" id="cardInputs">
+        <h2>Inputs</h2>
+        <div class="field"><label for="grpSel">Specimen</label><select id="grpSel"></select></div>
+        <div class="field"><label for="secSel">Section</label><select id="secSel"></select></div>
+        <div class="field"><label for="cmpSel">Compare</label><select id="cmpSel"></select></div>
+        <div class="field"><label for="lmRange">Brace L<sub>m</sub></label>
+          <div class="slider"><input id="lmRange" type="range" min="0" max="1500" step="25" value="0"><span id="lmVal" class="sval"></span></div></div>
+        <div class="field"><label for="fyRange">f<sub>y</sub></label>
+          <div class="slider"><input id="fyRange" type="range" min="250" max="600" step="5" value="520"><span id="fyVal" class="sval"></span></div></div>
+        <div class="navrow">
+          <button id="btnPrev" title="Previous section (Left arrow)">&#8249; Prev</button>
+          <button id="btnNext" title="Next section (Right arrow)">Next &#8250;</button>
+          <button id="btnReset" title="Measured yield strength, no distortional brace">Reset</button>
+          <span class="pos" id="posText"></span>
+        </div>
+        <div class="secnote" id="roleNote"></div>
+      </div>
+
+      <div class="card" id="cardSection">
+        <h2>Cross-section <span class="lab" id="secTitle"></span></h2>
+        <div class="grow" id="secBox"></div>
+        <div class="dims" id="secDims"></div>
+        <div class="stdims" id="secStiff"></div>
+        <div class="secnote">mm; h and b out-to-out, as in the FE model. Lips at 20&deg; to the flange normal.</div>
+        <div class="secnote">UltraZED&trade;2 170160 is modelled from the tested specimen Z-W170T1.6, with its measured dimensions and yield strength (Nguyen et al. 2017, Table 2). UltraZED&trade;2 145150, 200250 and 255250 are modelled from the tested specimens Z-W145T1.5, Z-W200T2.5 and Z-W255T2.5 in the same paper.</div>
+      </div>
+
+      <div class="card" id="cardProps">
+        <h2>Section properties</h2>
+        <div class="dims" id="propRows"></div>
+      </div>
+    </section>
+
+    <section class="col mid">
+      <div class="card" id="cardSig">
+        <div class="cardhead">
+          <h2>Signature curve <span class="lab">major-axis bending, compression in the top flange</span></h2>
+          <div class="btnbar">
+            <span class="note">Click the curve to see the buckled shape</span>
+            <button id="btnPure" class="tog on" title="Show the pure local, distortional and global curves">Pure modes</button>
+            <button id="btnExport">Export SVG</button>
+          </div>
+        </div>
+        <div class="grow" id="sigBox"></div>
+        <div class="partwrap"><div class="grow" id="partBox"></div></div>
+        <div class="legendrow" id="sigLegend"></div>
+      </div>
+
+      <div class="card" id="cardModes">
+        <h2>Buckled shapes <span class="lab" id="modeTitle"></span></h2>
+        <div class="panels" id="modePanels"></div>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card" id="cardDsm">
+        <h2>Direct Strength Method-based check <span class="lab">AISI S100-16, laterally braced purlin</span></h2>
+        <div class="tiles" id="dsmTiles"></div>
+        <div id="dsmSteps"></div>
+        <div class="resnote" id="dsmNote"></div>
+      </div>
+
+      <div class="card" id="cardCmp">
+        <h2>Hadley original against optimised</h2>
+        <div id="cmpTable"></div>
+        <div class="foot" id="cmpFoot"></div>
+      </div>
+
+      <div class="card" id="cardMethod">
+        <h2>Method and sources</h2>
+        <div id="methodText" class="method"></div>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<script src="data/sections.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

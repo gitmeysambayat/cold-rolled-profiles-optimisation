@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A whole warehouse checked in Robot Structural Analysis Professional 2025 with the original UltraZED sections and their optimised versions: same structure, loads and Eurocode 3 checks.">
+<title>Robot warehouse | Cold-rolled profiles</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/home.css">
+<link rel="stylesheet" href="../Pipeline_tools/tools.css">
+<link rel="stylesheet" href="robot.css">
+</head>
+<body class="tools-page">
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+<header class="top">
+  <a class="project-name" href="../index.html">Cold-rolled profiles</a>
+  <nav class="modnav" aria-label="Pages">
+    <a href="../index.html">Front cover</a>
+    <a href="../overview.html">Overview</a>
+    <a href="../Validation/index.html">Validation</a>
+    <a href="../Section_explorer/index.html">Section explorer</a>
+    <a href="../Parametric_study/index.html">Parametric study</a>
+    <a href="../Optimisation/index.html">Optimisation</a>
+    <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+    <a href="../Surrogate/index.html">Surrogate</a>
+    <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+    <a class="on" href="index.html" aria-current="page">Robot warehouse</a>
+    <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+    <a href="../Glossary/index.html">Glossary</a>
+  </nav>
+</header>
+
+<main id="main" class="tools-wrap rw">
+  <div class="tools-intro">
+    <h1 id="rwTitle">Robot Structural Analysis Professional 2025: original UltraZED™2 vs Optimised_UltraZED™2</h1>
+    <p id="rwIntro"></p>
+  </div>
+
+  <div class="rw-top">
+    <section class="card rw-head" aria-labelledby="rwHeadline">
+      <p class="eyebrow">Whole warehouse, all members</p>
+      <p class="rw-badge" id="rwBadge"></p>
+      <p class="rw-big" id="rwHeadline"></p>
+      <p class="rw-sub" id="rwSub"></p>
+      <p class="rw-note" id="rwBasis"></p>
+    </section>
+
+    <section class="card rw-scroll" aria-labelledby="cmpH">
+      <h2 id="cmpH">Hadley members in both models (Robot results)</h2>
+      <table class="rw-table" id="cmpTable"></table>
+    </section>
+
+    <section class="card rw-why" aria-labelledby="whyH">
+      <h2 id="whyH">Strength comes from Abaqus, the warehouse check from Robot</h2>
+      <p id="whyFe"></p>
+      <p id="whyRobot"></p>
+    </section>
+  </div>
+
+  <div class="rw-mid">
+    <section class="card" aria-labelledby="chartH">
+      <div class="card-head">
+        <h2 id="chartH">ULS utilisation of every side rail, from Robot's member verification</h2>
+        <ul class="legend" id="legend"></ul>
+      </div>
+      <div id="chart" class="chart" role="img" aria-label="Utilisation ratio of all 90 side rails in both models, sorted from highest to lowest"></div>
+    </section>
+
+    <section class="card" aria-labelledby="evH">
+      <div class="card-head">
+        <h2 id="evH">Evidence</h2>
+        <div class="tabs" id="evTabs" role="tablist"></div>
+      </div>
+      <div id="evBody" class="ev-body"></div>
+    </section>
+  </div>
+
+  <footer class="tools-foot">
+    <a href="../Confirm_and_prove/index.html">‹ Confirm and prove</a>
+    <p>Section data: Hadley UltraZED™2 sectional properties (published catalogue); Optimised_UltraZED™2 170160 from the Abaqus study on this site. Autodesk and Robot are registered trademarks or trademarks of Autodesk, Inc.; this work is not affiliated with or endorsed by Autodesk.</p>
+  </footer>
+</main>
+</div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged screenshot"><button type="button" class="lbclose" aria-label="Close">×</button><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><div class="lbcap" id="lbCap"></div></div>
+<script src="data/robot.js"></script>
+<script src="data/screens.js"></script>
+<script src="app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

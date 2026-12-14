@@ -1,0 +1,148 @@
+/* Campaign explorer additions to the shared explorer style. */
+.col.left{ grid-template-rows:auto minmax(0,1fr) auto; }
+.col.mid{ grid-template-rows:minmax(0,1.2fr) minmax(0,1fr); }
+.col.right{ grid-template-rows:auto auto minmax(0,1fr); }
+.pair{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:12px; min-height:0; min-width:0; }
+.field{ grid-template-columns:70px minmax(0,1fr); }
+
+.seg{ display:inline-flex; border:1px solid #d1d5db; border-radius:8px; overflow:hidden; }
+.seg button{ border:none; border-radius:0; border-right:1px solid #d1d5db; padding:6px 10px; }
+.seg button:last-child{ border-right:none; }
+.seg button.on{ background:var(--accent-soft); color:var(--accent); font-weight:700; }
+.seg button:disabled{ opacity:.4; }
+.navrow{ flex-wrap:nowrap; }
+
+/* dimension table under the section */
+table.dims3{ width:100%; border-collapse:collapse; margin-top:8px; flex:none; font-size:12px; }
+table.dims3 th{ font-size:11px; color:var(--muted); font-weight:700; text-align:right; padding:2px 6px; border-bottom:1px solid var(--line); }
+table.dims3 th:first-child{ text-align:left; }
+table.dims3 td{ padding:2px 6px; border-bottom:1px solid var(--line2); text-align:right; font-variant-numeric:tabular-nums; line-height:16px; }
+table.dims3 td:first-child{ text-align:left; color:var(--muted); }
+table.dims3 td.chg{ color:var(--accent); font-weight:700; }
+table.dims3 .sw{ display:inline-block; width:14px; height:4px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+
+/* campaign card */
+.badge{ display:inline-block; padding:2px 9px; border-radius:999px; font-weight:700; font-size:11px; border:1px solid var(--line); white-space:nowrap; }
+.badge.good{ background:rgba(22,163,74,0.08); color:#166534; border-color:rgba(22,163,74,0.3); }
+.badge.warn{ background:rgba(245,158,11,0.10); color:#92400e; border-color:rgba(245,158,11,0.35); }
+.badge.info{ background:rgba(37,99,235,0.08); color:#1d4ed8; border-color:rgba(37,99,235,0.3); }
+.badge.grey{ background:#f3f4f6; color:#4b5563; border-color:#e5e7eb; }
+.status{ margin-top:7px; font-size:11.5px; line-height:15px; color:#374151; }
+.status .badge{ margin-right:6px; }
+.kv .v.wrap{ white-space:normal; text-align:right; }
+
+/* result tiles */
+.tile .val.good{ color:var(--good); } .tile .val.bad{ color:var(--bad); } .tile .val.grey{ color:#6b7280; }
+.tile .sub2{ font-size:11px; color:var(--muted); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* imperfection table */
+table.imp{ width:100%; border-collapse:collapse; font-size:12px; }
+table.imp th{ font-size:11px; color:var(--muted); font-weight:700; text-align:right; padding:3px 6px; border-bottom:1px solid var(--line); }
+table.imp th:first-child, table.imp td:first-child{ text-align:left; }
+table.imp td{ padding:3px 6px; border-bottom:1px solid var(--line2); text-align:right; font-variant-numeric:tabular-nums; }
+table.imp tr.basis td{ background:#f9fafb; font-weight:700; }
+table.imp .ok{ color:#166534; font-weight:700; } table.imp .no{ color:#b91c1c; font-weight:700; } table.imp .na{ color:#566072; }
+.flagnote{ margin-top:6px; font-size:11px; color:#92400e; }
+
+/* campaigns table */
+table.fam td.st{ white-space:nowrap; }
+table.fam tr.nolink{ cursor:default; }
+table.fam tr.nolink td{ color:#6b7280; }
+.dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+.empty{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; color:var(--muted); font-size:12px; padding:16px; }
+
+.nt{ text-transform:none; letter-spacing:0; }
+.field .seg{ justify-self:start; }
+.tile .val.verdict{ font-size:17px; white-space:normal; line-height:1.2; margin-top:3px; }
+#allCard .sub{ margin-top:10px; }
+.tiles{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.tile{ min-width:0; }
+.tile .val{ overflow:hidden; text-overflow:ellipsis; }
+.toolrow{ display:flex; align-items:center; gap:8px; margin:-2px 0 8px; flex:none; min-height:30px; }
+.toolrow .note{ font-size:11px; color:var(--muted); margin-right:auto; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; }
+
+/* round 2 */
+.col.left{ grid-template-rows:auto minmax(0,1fr) auto auto; }
+.field{ grid-template-columns:96px minmax(0,1fr); }
+.explain{ margin:2px 0 8px; font-size:11px; line-height:14px; color:var(--muted); }
+.lite{ color:var(--good); font-weight:700; } .heavy{ color:#6b7280; }
+.c94{ color:#0e7490; font-weight:700; } .c155{ color:#6d28d9; font-weight:700; } .cboth{ color:#15803d; font-weight:700; }
+#basisSeg button.on{ background:rgba(22,163,74,0.10); color:#166534; }
+#basisSeg button.b94.on{ background:rgba(8,145,178,0.10); color:#0e7490; }
+#basisSeg button.b155.on{ background:rgba(124,58,237,0.10); color:#6d28d9; }
+.tile.t94{ border-top:3px solid #0891b2; } .tile.t155{ border-top:3px solid #7c3aed; }
+table.imp tr.r94 td{ background:rgba(8,145,178,0.07); } table.imp tr.r155 td{ background:rgba(124,58,237,0.07); }
+.srclist{ font-size:10.5px; line-height:13px; color:#374151; }
+.src{ margin-bottom:5px; } .src:last-child{ margin-bottom:0; }
+.src .role{ font-weight:700; color:#111827; font-size:10.5px; }
+.src a{ white-space:nowrap; }
+#progCard .grow{ min-height:140px; }
+table.race{ width:100%; border-collapse:collapse; font-size:11px; margin-top:6px; flex:none; }
+table.race th{ font-size:10.5px; color:var(--muted); text-align:left; padding:2px 4px; border-bottom:1px solid var(--line); }
+table.race td{ padding:2px 4px; border-bottom:1px solid var(--line2); white-space:nowrap; }
+table.race .n{ text-align:right; font-variant-numeric:tabular-nums; }
+.racenote{ margin-top:5px; font-size:11px; line-height:14px; color:#374151; flex:none; }
+table.fam.camp td{ font-size:11.5px; line-height:14px; padding:3px 5px; }
+table.fam.camp th{ font-size:10.5px; padding:3px 5px; white-space:normal; }
+.badge.mini{ font-size:9.5px; padding:0 6px; }
+#allCard .grow{ min-height:120px; margin-top:6px; }
+
+.srclist{ font-size:10.5px; line-height:13px; }
+.src{ margin-bottom:4px; }
+table.race{ table-layout:fixed; } table.race td{ white-space:normal; } table.race th:first-child{ width:48%; }
+.sw2{ display:inline-block; width:14px; height:4px; border-radius:2px; vertical-align:middle; margin-right:5px; }
+table.fam.camp td.n{ white-space:nowrap; }
+table.fam.camp th:first-child{ width:26% !important; }
+.tile .val.verdict{ font-size:16px; }
+
+.main{ grid-template-columns:440px minmax(0,1fr) 460px; }
+table.dims3 td{ line-height:14px; padding:1px 6px; }
+#sectionCard .grow{ min-height:170px; }
+/* checks not in use fade back */
+/* kept readable: a grey tile with grey text instead of a faded one */
+.tile.off{ background:#f3f4f6; border-top-color:#cbd5e1; }
+.tile.off .lab, .tile.off .val, .tile.off .val small, .tile.off .sub2{ color:#566072; }
+table.imp tr.basis.off td{ color:#566072; font-weight:400; }
+table.imp tr.basis.off td .ok, table.imp tr.basis.off td .no{ color:#566072; font-weight:400; }
+.field label i, .explain i{ font-style:italic; text-transform:none; }
+#sectionCard .grow{ min-height:128px; }
+.srclist{ font-size:10.2px; line-height:12.4px; } .src{ margin-bottom:3px; }
+.explain{ margin:2px 0 6px; font-size:10.8px; line-height:13.4px; }
+.kchip.prov{ background:#fffbeb; border-color:#fcd34d; color:#92400e; font-weight:700; }
+
+/* seven-link page switch (12 Dec): compact links, title on one line, subtitle absorbs any overflow */
+#app{ grid-template-columns:minmax(0,1fr); }
+.modnav a{ padding:6px 9px; font-size:12px; }
+.titles h1{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+/* PSO result under the Zed 170 GP row */
+.psoline{ margin-top:2px; font-size:10.5px; color:#9a3412; } .psoline.tie{ margin-top:0; color:#4b5563; }
+/* one pass rule on every page: "at the limit" (within 1 % of the original) in amber */
+.tile .val.amber{ color:#b45309; } table.imp .lim{ color:#b45309; font-weight:700; }
+
+/* header without partner logos; page title twice as large */
+#app{ grid-template-rows:66px minmax(0,1fr); }
+.titles h1{ font-size:34px; line-height:1.1; letter-spacing:-.01em; }
+.main{ padding:8px 12px; }   /* the 8 px the header gained, so every card keeps its height */
+
+/* description under the title twice as large and bold; the title ends with ":" and the
+   description runs the full width of the header below it (the page switch shares the title line) */
+#app{ grid-template-rows:auto minmax(0,1fr); }
+.top{ display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; column-gap:24px; row-gap:0; padding:5px 18px 5px; }
+.top .brand, .top .titles{ display:contents; }
+.top .titles h1{ grid-column:1; grid-row:1; }
+.top .titles h1::after{ content:":"; }
+.top .modnav{ grid-column:2; grid-row:1; justify-self:center; }
+.top .kpis{ grid-column:3; grid-row:1; justify-self:end; }
+.top .titles p{ grid-column:1 / -1; grid-row:2; margin:0; font-size:24px; font-weight:700; line-height:1.12; color:#1f2937; letter-spacing:-.005em; }
+.main{ padding:4px 12px 6px; }   /* less padding round the cards, so they lose only 3 px of height */
+
+/* full Hadley product names in the all-studies table */
+#allTable .fname b{ max-width:none; }
+#allTable td:first-child{ min-width:116px; }
+
+/* All studies table: room for the status label and for the "at the limit" line, so neither is cut */
+table.fam.camp th:first-child{ width:34% !important; }
+table.fam.camp th:nth-child(2){ width:15%; }
+table.fam.camp .cite{ white-space:normal; overflow:visible; }
+table.fam.camp .psoline{ white-space:normal; }

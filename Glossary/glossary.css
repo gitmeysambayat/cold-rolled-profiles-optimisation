@@ -1,0 +1,38 @@
+.glossary-cards {
+  columns: 340px 3;
+  column-gap: 16px;
+}
+.glossary-cards section {
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 16px;
+  vertical-align: top;
+  break-inside: avoid;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+.glossary-cards h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+.glossary-cards dl {
+  margin: 0;
+}
+.glossary-cards dl > div {
+  padding: 9px 0;
+}
+.glossary-cards dl > div + div {
+  border-top: 1px solid var(--line);
+}
+.glossary-cards dt {
+  font-size: 14px;
+  font-weight: 700;
+}
+.glossary-cards dd {
+  margin: 3px 0 0;
+  color: var(--soft-text);
+  font-size: 13px;
+  line-height: 1.5;
+}

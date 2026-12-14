@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Every Abaqus GMNIA model of the searches: cross-section, moment against displacement, outputs and contour plots for each imperfection case.">
+<title>Parametric study | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="assets/css/parametric.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Parametric study (Abaqus)</h1>
+        <p>Large-scale study of nonlinear FE models</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a class="on" href="../Parametric_study/index.html" aria-current="page">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a href="../Surrogate/index.html">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <section class="col left">
+      <div class="card" id="cardInputs">
+        <h2>Inputs</h2>
+        <div class="field"><label for="modelSel">Model</label><select id="modelSel"></select></div>
+        <div class="slider"><label for="inH">Depth h</label><input type="range" id="inH"><span class="val" id="valH"></span></div>
+        <div class="slider"><label for="inB">Top flange b</label><input type="range" id="inB"><span class="val" id="valB"></span></div>
+        <div class="slider"><label for="inC">Top lip c</label><input type="range" id="inC"><span class="val" id="valC"></span></div>
+        <div class="slider"><label>Thickness t</label><div class="seg" id="segT"></div></div>
+        <div class="slider"><label>Imperfection</label><div class="seg" id="segImp"></div></div>
+        <div class="derived" id="snapNote"></div>
+        <div class="navrow">
+          <button id="btnPrev" title="Previous design by weight (Left arrow)">&#8249; Prev</button>
+          <button id="btnNext" title="Next design by weight (Right arrow)">Next &#8250;</button>
+          <button id="btnOrig" title="Original section">Original</button>
+          <button id="btnWin" title="Lightest design that holds by more than 1 % with both imperfection sizes">Lead</button>
+          <span class="pos" id="posText"></span>
+        </div>
+      </div>
+
+      <div class="card" id="cardSection">
+        <h2>Cross-section <span class="lab" id="secTitle"></span></h2>
+        <div class="grow" id="secBox"></div>
+        <div class="legendrow small" id="secLegend"></div>
+        <div class="dims" id="secDims"></div>
+      </div>
+
+      <div class="card" id="cardModel">
+        <h2>FE model</h2>
+        <div id="modelRows"></div>
+      </div>
+    </section>
+
+    <section class="col mid">
+      <div class="card" id="cardResponse">
+        <div class="cardhead">
+          <h2 id="respTitle">Moment against displacement</h2>
+          <div class="btnbar">
+            <span class="note" id="plotNote"></span>
+            <button class="primary" id="btnPlot" title="Show only the selected model">Plot</button>
+            <button id="btnAdd" title="Keep this curve when you select another model">Add curve</button>
+            <button id="btnAll4" title="Add the four imperfection cases of this section">All four cases</button>
+            <button class="danger" id="btnClear" title="Remove the added curves">Clear</button>
+            <button id="btnSvg" title="Download the plot as an SVG file">Export SVG</button>
+          </div>
+        </div>
+        <div class="grow" id="plotBox"></div>
+        <div class="plotnote" id="curveNote"></div>
+      </div>
+
+      <div class="card" id="cardContours">
+        <div class="cardhead">
+          <h2 id="picTitle">Structural response and failure modes</h2>
+          <span class="note small" id="picWhich"></span>
+        </div>
+        <div class="panels" id="figBox"></div>
+        <div class="fignote" id="figNote"></div>
+      </div>
+    </section>
+
+    <section class="col right">
+      <div class="card" id="cardOutputs">
+        <h2>Outputs <span class="lab" id="outTitle"></span></h2>
+        <div class="tiles" id="tiles"></div>
+        <div class="kv two" id="outRows"></div>
+      </div>
+
+      <div class="card" id="cardMatrix">
+        <div class="cardhead">
+          <h2>Case matrix <span class="lab" id="mxTitle"></span></h2>
+          <div class="seg" id="mxSeg"><button data-v="both" class="on">Both sizes</button><button data-v="0.94">0.94t</button><button data-v="1.55">1.55t</button></div>
+        </div>
+        <div class="mxwrap" id="mxWrap" tabindex="0" role="region" aria-label="Case matrix: every analysed section, scrollable"></div>
+        <div class="foot" id="mxFoot"></div>
+      </div>
+
+      <div class="card" id="cardVs">
+        <div class="vspointer" id="vsBox"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="tip" id="tip"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-label="Enlarged picture"><img id="lbImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt=""><div class="lbcap" id="lbCap"></div></div>
+
+<script src="data/parametric.js"></script>
+<script src="data/curves.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

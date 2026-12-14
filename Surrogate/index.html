@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="How the Gaussian-process surrogate learns from each FE analysis: leave-one-out checks, kernel comparison, SHAP input ranking and search history.">
+<title>Surrogate | Cold-rolled profiles</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/css/explorer.css">
+<link rel="stylesheet" href="assets/css/surrogate.css">
+<link rel="stylesheet" href="../assets/css/module-navigation.css">
+</head>
+<body>
+<a class="skip" href="#main" onclick="var m=document.getElementById('main');m.tabIndex=-1;m.focus();return false;">Skip to content</a>
+<noscript><p class="noscript">This page needs JavaScript to draw its charts and tables.</p></noscript>
+<div id="app">
+  <header class="top">
+    <div class="brand">
+      <div class="titles">
+        <h1>Surrogate model</h1>
+        <p>AI-informed surrogate modelling for rapid prediction of structural performance, learning from every FE analysis</p>
+      </div>
+    </div>
+    <nav class="modnav" aria-label="Pages">
+      <a href="../index.html">Front cover</a>
+      <a href="../overview.html">Overview</a>
+      <a href="../Validation/index.html">Validation</a>
+      <a href="../Section_explorer/index.html">Section explorer</a>
+      <a href="../Parametric_study/index.html">Parametric study</a>
+      <a href="../Optimisation/index.html">Optimisation</a>
+      <a href="../Buckling_and_DSM/index.html">Buckling and DSM</a>
+      <a class="on" href="../Surrogate/index.html" aria-current="page">Surrogate</a>
+      <a href="../Confirm_and_prove/index.html">Confirm and prove</a>
+      <a href="../Robot_warehouse/index.html">Robot warehouse</a>
+      <a href="../Pipeline_tools/index.html">Pipeline tools</a>
+      <a href="../Glossary/index.html">Glossary</a>
+    </nav>
+    <div class="kpis" id="kpis"></div>
+  </header>
+
+  <main id="main" class="main">
+    <!-- left -->
+    <section class="col left">
+      <div class="card" id="loopCard">
+        <h2>How the machine-learning surrogate learns</h2>
+        <div class="grow" id="loopBox"></div>
+        <div class="kv setup" id="setupKv"></div>
+      </div>
+      <div class="card" id="ardCard">
+        <div class="cardhead">
+          <h2>Which inputs matter <span class="nt" id="ardLab"></span></h2>
+          <div class="seg sm" id="ardSeg"><button data-a="shap" class="on">SHAP</button><button data-a="ard">Length scales</button></div>
+        </div>
+        <div class="grow" id="ardBox"></div>
+        <div class="foot" id="ardFoot"></div>
+      </div>
+      <div class="card" id="srcCard">
+        <h2>Sources</h2>
+        <div id="srcList" class="srclist"></div>
+      </div>
+    </section>
+
+    <!-- centre -->
+    <section class="col mid">
+      <div class="card" id="looCard">
+        <div class="cardhead">
+          <h2>Leave-one-out: rapid prediction of moment capacity vs FE <span class="lab" id="looLab"></span></h2>
+          <div class="btnbar"><button id="looSvg">Export SVG</button></div>
+        </div>
+        <div class="grow" id="looBox"></div>
+        <div class="plotnote" id="looNote"></div>
+      </div>
+      <div class="pair">
+        <div class="card" id="chooseCard">
+          <div class="cardhead">
+            <h2>How each design was chosen</h2>
+            <div class="btnbar"><button id="chooseSvg">Export SVG</button></div>
+          </div>
+          <div class="grow" id="chooseBox"></div>
+          <div class="plotnote" id="chooseNote"></div>
+        </div>
+        <div class="card" id="raceCard">
+          <div class="cardhead">
+            <h2 id="raceTitle">Search history</h2>
+            <div class="btnbar"><button id="raceSvg">Export SVG</button></div>
+          </div>
+          <div class="grow" id="raceBox"></div>
+          <div class="plotnote" id="raceNote"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- right -->
+    <section class="col right">
+      <div class="card" id="inputsCard">
+        <h2>Inputs</h2>
+        <div class="field"><label for="campSel">Model</label><select id="campSel"></select></div>
+        <div class="status" id="statusLine"></div>
+        <div class="field"><label>GP kernel</label>
+          <div class="seg" id="kSeg" title="Kernel of the Gaussian process (GP): how similar two sections are assumed to be. Not an optimiser."><button data-k="matern52" class="on">Matérn 5/2 kernel (GP)</button><button data-k="rbf">Gaussian (RBF) kernel (GP)</button></div>
+        </div>
+        <div class="field"><label>Predicted moment</label>
+          <div class="seg" id="tSeg"><button data-t="worst" class="on">Weakest imperfection case</button><button data-t="nominal">+0.94t only</button></div>
+        </div>
+        <p class="explain" id="explain"></p>
+        <div class="field"><label for="desSel">Design</label><select id="desSel"></select></div>
+        <div class="navrow">
+          <button id="prevBtn" title="Previous design (Left arrow)">&#8592; Prev</button>
+          <button id="nextBtn" title="Next design (Right arrow)">Next &#8594;</button>
+          <button id="worstBtn" title="Design with the largest leave-one-out error">Largest error</button>
+          <span class="pos" id="posText"></span>
+        </div>
+        <div class="kv" id="desKv"></div>
+      </div>
+      <div class="card" id="resultCard">
+        <h2>Result <span class="lab" id="resLab"></span></h2>
+        <div class="tiles" id="tiles"></div>
+      </div>
+      <div class="card" id="kernCard">
+        <h2>Kernel comparison <span class="nt" id="kernLab"></span></h2>
+        <table class="kern" id="kernTable"></table>
+        <div class="foot" id="kernFoot"></div>
+      </div>
+      <div class="card" id="takeCard">
+        <h2>What this shows <span class="lab" id="takeLab"></span></h2>
+        <ul class="take" id="takeList"></ul>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="tip" id="tip"></div>
+<script src="data/surrogate.js"></script>
+<script src="assets/js/plot.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="../assets/js/card-popout.js"></script>
+</body>
+</html>

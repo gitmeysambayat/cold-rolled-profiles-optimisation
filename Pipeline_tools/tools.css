@@ -1,0 +1,191 @@
+.tools-page {
+  --soft-text: #455268;
+}
+.tools-page .top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  padding: 12px clamp(16px, 3vw, 40px);
+}
+.project-name {
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 700;
+}
+.tools-page .modnav {
+  position: static;
+  flex-wrap: wrap;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+}
+.tools-page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.tools-wrap {
+  max-width: 1480px;
+  margin: auto;
+  padding: 26px clamp(16px, 3vw, 44px) 18px;
+}
+.tools-intro {
+  margin-bottom: 20px;
+}
+.tools-intro h1 {
+  margin: 0 0 5px;
+  font-size: clamp(32px, 4vw, 46px);
+  letter-spacing: -.04em;
+  line-height: 1.1;
+}
+.tools-intro p {
+  margin: 0;
+  color: var(--soft-text);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.workflow, .stack-grid, .tool-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.workflow, .stack-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.stage, .tool-card {
+  min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.stage {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 15px;
+  border-top: 4px solid var(--c);
+}
+.stage h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 6px;
+  color: var(--c);
+  font-size: 18px;
+}
+.stage h2 span {
+  color: var(--text);
+}
+.tool-list > li {
+  padding: 9px 0;
+}
+.tool-list > li + li {
+  border-top: 1px solid var(--line2);
+}
+.tool-list .with-mark {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+.with-mark img {
+  width: 56px;
+  height: auto;
+}
+.tool-list h3, .tool-card h3 {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.3;
+}
+.tool-list p, .tool-card p {
+  margin: 3px 0 0;
+  color: var(--soft-text);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.stage-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-top: auto;
+  padding-top: 7px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.stage-links a:hover, .tools-foot a:hover {
+  text-decoration: underline;
+}
+.stack {
+  margin-top: 20px;
+}
+.stack h2 {
+  margin: 0 0 9px;
+  font-size: 17px;
+}
+.tool-card {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.tool-card img {
+  display: block;
+  width: 100%;
+  height: 40px;
+  object-fit: contain;
+}
+.tool-card img[src$="pytorch_icon.png"],
+.tool-card img[src$="numpy_mark.svg"],
+.tool-card img[src$="scipy_logo.svg"],
+.tool-card img[src$="shap_logo_small.png"],
+.tool-card img[src$="html5.svg"],
+.tool-card img[src$="pytest_logo.svg"] {
+  height: 36px;
+}
+.image-link {
+  display: block;
+  border-radius: 4px;
+}
+.extras {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 12px;
+}
+.extras .stack-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.tools-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--soft-text);
+}
+.tools-foot p {
+  margin: 0;
+}
+@media (max-width: 1100px) {
+  .workflow, .stack-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .extras {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+@media (max-width: 540px) {
+  .workflow, .stack-grid {
+    grid-template-columns: 1fr;
+  }
+  .tools-page .modnav a {
+    padding: 6px 7px;
+  }
+}
+
+
+.tool-card.text-only {
+  grid-template-columns: minmax(0, 1fr);
+}
